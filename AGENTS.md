@@ -96,6 +96,7 @@ raw = ((entry+2 & 0xF) << 1) | (entry+1 >> 7)
 - 面向玩家的文案不得出现内部构建号（如 v86）或技术实现说明；对外版本号用 `v1.0`。
 - 改完运行 `node --check assets/app.js data/*.js`，再用本地静态服务器（`python -m http.server`）验证页面、移动端宽度与控制台。
 - ROM 下载入口尚未实现；若新增，必须做成通用 `download` 字段，不在游戏页写死。
+- 站点通过 GitHub Pages 从 `main` 根目录发布，`_config.yml` 已排除 `光明之魂改版/` 与内部文档；不要把站点文件移回 `光明之魂改版/网页/`。
 
 ## 2. 调试约定（BizHawk）
 

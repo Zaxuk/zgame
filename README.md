@@ -20,6 +20,7 @@
 - 结构化攻略通过 `assets/app.js` 的 `DOC_RENDERERS`（按资料类型）与 `WIDGETS`（按章节组件）注册；新增攻略类型不必改页面骨架。
 - 新增游戏只需在 `data/site.js` 注册并添加数据文件。
 - 本地预览：`python -m http.server`，然后访问 `http://127.0.0.1:8000/`。
+- GitHub Pages：从 `main` 根目录发布，`_config.yml` 会排除改版工程与内部文档。
 - 规则见 [AGENTS.md](AGENTS.md) §1.8。
 
 ## 光明之魂改版

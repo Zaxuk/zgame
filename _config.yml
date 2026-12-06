@@ -1,0 +1,7 @@
+# GitHub Pages（Jekyll）发布配置
+# 站点从 main 根目录发布，仅发布攻略站文件；改版工程与内部文档不对外。
+exclude:
+  - 光明之魂改版
+  - AGENTS.md
+  - README.md
+  - .trae
