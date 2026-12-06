@@ -21,7 +21,7 @@ zgame/
     │   ├── 光明之魂_改版v3.gba   # 构建基线（不要改）
     │   ├── build.py              # 唯一构建脚本
     │   └── tools/{disa.py,fsel.py}
-    ├── 成品/光明之魂_改版v1.0_洗词条.gba   # 当前成品
+    ├── 成品/光明之魂_改版v1.0.gba   # 当前成品
     ├── 旧版本/                    # 历史 .gba / .ips
     ├── 文档/                      # 逆向说明、宝箱表/权重方案、攻略、已知数据
     ├── 存档修改脚本/              # 洗点/属性重置工具 + BizHawk Lua
@@ -39,7 +39,7 @@ zgame/
 
   ```powershell
   cd zgame\光明之魂改版\工程
-  python build.py    # 输出 ..\成品\光明之魂_改版v1.0_洗词条.gba
+  python build.py    # 输出 ..\成品\光明之魂_改版v1.0.gba
   ```
 
 - 依赖：`keystone-engine`、`capstone`、`pillow`，以及 `C:\Windows\Fonts\simsun.ttc`
