@@ -15,7 +15,6 @@ zgame/
 ├── index.html / game.html / doc.html   # 站点入口
 ├── assets/                             # 站点样式、脚本、图片
 ├── data/                               # 站点数据（site.js + 各游戏数据）
-├── downloads/                          # 站点发布用 ROM（build.py 自动同步）
 └── 光明之魂改版/
     ├── 工程/
     │   ├── 光明之魂_改版v3.gba   # 构建基线（不要改）
@@ -96,8 +95,8 @@ raw = ((entry+2 & 0xF) << 1) | (entry+1 >> 7)
 - 新增游戏：在 `data/site.js` 注册，并在 `data/` 添加该游戏数据文件；页面不得出现游戏名或专属字段。
 - 面向玩家的文案不得出现内部构建号（如 v86）或技术实现说明；对外版本号用 `v1.0`。
 - 改完运行 `node --check assets/app.js data/*.js`，再用本地静态服务器（`python -m http.server`）验证页面、移动端宽度与控制台。
-- 发布 ROM 统一放 `downloads/`，`build.py` 构建后会自动复制；站点只通过游戏数据的 `download` 字段渲染入口，不在页面写死。
-- 不要把 ROM 放回 `光明之魂改版/` 作为下载源，该目录已被 `_config.yml` 排除，Pages 不会发布。
+- ROM 通过 GitHub Release 发布，站点只通过游戏数据的 `download` 字段指向 Release 资产，不在页面写死。
+- Release 资产名必须用 ASCII（如 `shining-soul-mod-v1.0.gba`），GitHub 会丢弃中文文件名；不要在仓库里维护 `downloads/` 副本。
 - 站点通过 GitHub Pages 从 `main` 根目录发布，`_config.yml` 已排除 `光明之魂改版/` 与内部文档；不要把站点文件移回 `光明之魂改版/网页/`。
 
 ## 2. 调试约定（BizHawk）

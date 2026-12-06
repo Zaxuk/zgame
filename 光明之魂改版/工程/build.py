@@ -1,5 +1,4 @@
 import struct
-import shutil
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_LITTLE_ENDIAN
 from PIL import Image, ImageFont, ImageDraw
@@ -1112,10 +1111,6 @@ def build():
     _bl_patch(rom, HOOK2, STUB)
     open(DST, "wb").write(rom)
     print("wrote", DST)
-    dl = os.path.join(HERE, "..", "..", "downloads")
-    os.makedirs(dl, exist_ok=True)
-    shutil.copyfile(DST, os.path.join(dl, os.path.basename(DST)))
-    print("copied", os.path.join(dl, os.path.basename(DST)))
 
 
 if __name__ == "__main__":
