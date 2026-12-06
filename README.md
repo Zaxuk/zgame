@@ -20,6 +20,7 @@
 - 结构化攻略通过 `assets/app.js` 的 `DOC_RENDERERS`（按资料类型）与 `WIDGETS`（按章节组件）注册；新增攻略类型不必改页面骨架。
 - 新增游戏只需在 `data/site.js` 注册并添加数据文件。
 - 本地预览：`python -m http.server`，然后访问 `http://127.0.0.1:8000/`。
+- ROM 下载：成品复制到 `downloads/`，游戏页与资料页侧栏通过游戏数据的 `download` 字段显示下载入口。
 - GitHub Pages：从 `main` 根目录发布，`_config.yml` 会排除改版工程与内部文档。
 - 规则见 [AGENTS.md](AGENTS.md) §1.8。
 
@@ -54,6 +55,7 @@ zgame/
 ├── index.html / game.html / doc.html   # 站点入口
 ├── assets/                             # 站点样式、脚本、图片
 ├── data/                               # 站点数据（site.js + 各游戏数据）
+├── downloads/                          # 站点发布用 ROM（build.py 自动同步）
 └── 光明之魂改版/
     ├── 工程/
     │   ├── 光明之魂_改版v3.gba     # 构建基线（不要手改）

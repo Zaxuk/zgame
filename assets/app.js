@@ -760,7 +760,9 @@
         '<div class="badges"><span class="badge mint">' + esc(g.platform) + '</span>' +
         (g.release ? '<span class="badge">' + esc(g.release) + '</span>' : '') +
         (g.status ? '<span class="badge amber">' + esc(g.status) + '</span>' : '') +
-        (g.rom ? '<span class="badge">' + esc(g.rom) + '</span>' : '') + '</div></div>' +
+        (g.rom ? '<span class="badge">' + esc(g.rom) + '</span>' : '') + '</div>' +
+        (g.download && g.download.url ? '<a class="dl-btn" href="' + escAttr(encodeURI(g.download.url)) + '" download>' + esc(g.download.label || "下载 ROM") + (g.download.size ? ' <small>' + esc(g.download.size) + '</small>' : '') + '</a>' : '') +
+        '</div>' +
         '</div></div></div>' +
         '<main class="wrap">' +
         '<div class="lead" style="margin-top:24px"><b>条目说明：</b>' + esc(g.summary) + '</div>' +
@@ -820,6 +822,16 @@
       '<div class="kv"><span>类型</span><b>' + esc(doc.type) + '</b></div>' +
       '<div class="kv"><span>更新</span><b>' + esc(doc.updated || "—") + '</b></div>' +
       '<div class="kv"><span>版本</span><b>' + esc(game.status || "—") + '</b></div>' +
+      '</div></div>';
+  }
+
+  function downloadBox(game) {
+    var d = game.download;
+    if (!d || !d.url) return "";
+    return '<div class="box"><h3>下载 <span>DOWNLOAD</span></h3><div class="in">' +
+      '<a class="rel" href="' + escAttr(encodeURI(d.url)) + '" download>' + esc(d.label || "ROM") +
+      '<span class="tag" style="margin-left:auto">' + esc(d.size || "GBA") + '</span></a>' +
+      (d.sha256 ? '<p class="muted" style="font-size:12px;margin:8px 0 0">SHA256 ' + esc(d.sha256.slice(0, 12)) + '…</p>' : '') +
       '</div></div>';
   }
 
@@ -1338,7 +1350,7 @@
         '<div class="lead"><b>摘要：</b>' + esc(doc.summary || "") + '</div>' +
         '<div id="doc-body">' + articleHtml + '</div>' +
         pager(game, doc) + '</article>' +
-        '<aside class="rail">' + infoBox(game, doc) + gameQuickBox(game) + sourceList(doc) + relatedBox(game, doc) + '</aside>' +
+        '<aside class="rail">' + infoBox(game, doc) + downloadBox(game) + gameQuickBox(game) + sourceList(doc) + relatedBox(game, doc) + '</aside>' +
         '</div></main>';
 
       var article = document.getElementById("article");

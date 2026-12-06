@@ -9,6 +9,12 @@ window.GAME_DATA["shining-soul"] = {
   rom: "AGB-AHUJ 汉化版",
   status: "v1.0",
   build: "38FE70B8",
+  download: {
+    label: "下载 v1.0 ROM",
+    url: "downloads/光明之魂_改版v1.0_洗词条.gba",
+    size: "8 MB",
+    sha256: "38FE70B85C2C0F486D48048E456C6167DC1BF61079D97C4E202C665F396A0E0B"
+  },
   cover: "assets/cover-shining-soul.jpg",
   coverCredit: "原版包装图 · SEGA",
   summary:
