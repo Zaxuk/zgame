@@ -2,5 +2,8 @@ __pycache__/
 *.pyc
 *.log
 
+# 编辑器 / Agent 附件，不入库
+.trae/
+
 # 本地调试产物（BizHawk 状态、截图、探针脚本），不入库
 光明之魂改版/_debug/

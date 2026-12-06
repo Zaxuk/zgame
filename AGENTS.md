@@ -1,26 +1,32 @@
 # AGENTS.md — zgame
 
-> 个人游戏改版工作区。当前只有一个项目：`光明之魂改版/`（GBA ROM 改版）。
-> 本文件只写「不照做就会出错」的铁律；实现细节见 `光明之魂改版/交接文档.md` 与 `光明之魂改版/文档/光明之魂_ROM逆向说明.md`。
+> 个人游戏工作区：`光明之魂改版/`（GBA ROM 改版）+ 根目录的 ZGame 攻略站。
+> 本文件只写「不照做就会出错」的铁律；实现细节见 `光明之魂改版/交接文档.md`、`光明之魂改版/文档/光明之魂_ROM逆向说明.md` 与 `README.md`。
+>
+> 仓库用途：① 游戏改版（以 `build.py` 打补丁产出 ROM）；② 收集整理游戏资源（ROM 基线/成品/历史版本、存档快照、IPS 补丁）；③ 维护公开攻略站与逆向资料。这是个人游戏资料与改版仓库，不是通用软件工程仓库。
 
-最后核对：2026-12-06
+最后核对：2026-12-07
 
 ## 0. 仓库里有什么
 
 ```
 zgame/
 ├── AGENTS.md / README.md
+├── index.html / game.html / doc.html   # 站点入口
+├── assets/                             # 站点样式、脚本、图片
+├── data/                               # 站点数据（site.js + 各游戏数据）
 └── 光明之魂改版/
     ├── 工程/
     │   ├── 光明之魂_改版v3.gba   # 构建基线（不要改）
     │   ├── build.py              # 唯一构建脚本
     │   └── tools/{disa.py,fsel.py}
-    ├── 成品/光明之魂_改版v86_洗词条.gba   # 当前成品
+    ├── 成品/光明之魂_改版v1.0_洗词条.gba   # 当前成品
     ├── 旧版本/                    # 历史 .gba / .ips
     ├── 文档/                      # 逆向说明、宝箱表/权重方案、攻略、已知数据
     ├── 存档修改脚本/              # 洗点/属性重置工具 + BizHawk Lua
     ├── 存档快照/                  # BizHawk .ss3–.ss6 与样例 .sav
-    ├── _debug/                    # 本机调试产物（改用 .gitignore 忽略，不入库）
+    ├── 网页/视觉稿/               # 旧视觉稿，仅参考，不是站点源码
+    ├── _debug/                    # 本机调试产物（.gitignore 忽略，不入库）
     └── 交接文档.md                # ★ 改 ROM 前先读
 ```
 
@@ -32,7 +38,7 @@ zgame/
 
   ```powershell
   cd zgame\光明之魂改版\工程
-  python build.py    # 输出 ..\成品\光明之魂_改版v86_洗词条.gba
+  python build.py    # 输出 ..\成品\光明之魂_改版v1.0_洗词条.gba
   ```
 
 - 依赖：`keystone-engine`、`capstone`、`pillow`，以及 `C:\Windows\Fonts\simsun.ttc`
@@ -81,6 +87,16 @@ raw = ((entry+2 & 0xF) << 1) | (entry+1 >> 7)
 | 洗属性 | 仅武器槽 0..2，1000G/次，随机火/寒/雷 |
 | 取消 | 走原版收尾对话，让引擎自己关窗 |
 
+### 1.8 站点（zgame 根目录）
+
+- 站点是**通用攻略站**，不是《光明之魂》专题站。页面骨架只能依赖通用字段（游戏、资料、类型、更新时间），不得把某款游戏的区域、楼层、宝箱、Boss 等结构写进页面模板。
+- 游戏页固定结构：标题与元信息 → 条目说明 → 资料列表（按类型分组）→ 更新记录；资料页固定结构：标题/类型/更新时间 → 摘要 → 目录 → 章节 → 来源/相关。专属内容只能出现在资料正文里。
+- 结构化攻略通过注册表扩展：`assets/app.js` 的 `DOC_RENDERERS`（按 `doc.kind`）与 `WIDGETS`（按 `data-widget`）。新增攻略类型只加渲染器/组件，不改 `renderDocPage` 骨架。
+- 新增游戏：在 `data/site.js` 注册，并在 `data/` 添加该游戏数据文件；页面不得出现游戏名或专属字段。
+- 面向玩家的文案不得出现内部构建号（如 v86）或技术实现说明；对外版本号用 `v1.0`。
+- 改完运行 `node --check assets/app.js data/*.js`，再用本地静态服务器（`python -m http.server`）验证页面、移动端宽度与控制台。
+- ROM 下载入口尚未实现；若新增，必须做成通用 `download` 字段，不在游戏页写死。
+
 ## 2. 调试约定（BizHawk）
 
 - 读内存用 `memory.read_u8`（System Bus），**不要用 `mainmemory`**（GBA 下读到别的域，全 0）。
@@ -100,7 +116,8 @@ raw = ((entry+2 & 0xF) << 1) | (entry+1 >> 7)
 ## 4. Git
 
 - 提交信息：`<type>: <description>`，type ∈ `feat|fix|refactor|docs|test|chore`
-- 仓库包含 8MB 的 ROM，不要把 BizHawk State、日志、`__pycache__` 提交进来（`.gitignore` 已排除）
+- 仓库包含 8MB 的 ROM，不要把 BizHawk State、日志、`__pycache__`、`.trae/` 提交进来（`.gitignore` 已排除）
+- 站点源码在仓库根目录；`光明之魂改版/网页/视觉稿/` 只是旧设计稿，不是站点源码
 - 本仓库（zgame）在 Project-Z 索引仓里是独立子仓库，git 操作请在 `zgame/` 内执行
 
 ## 5. 提交前检查
@@ -110,3 +127,6 @@ raw = ((entry+2 & 0xF) << 1) | (entry+1 >> 7)
 - [ ] `check_code` 断言通过（无 4 字节 Thumb-2）
 - [ ] 词条位序 / 元素字段没有写错位
 - [ ] 文档按 §3 更新
+- [ ] 站点页面结构未绑定具体游戏（专属结构走 `DOC_RENDERERS` / `WIDGETS`）
+- [ ] `node --check assets/app.js data/*.js` 通过，页面与控制台已验证
+- [ ] 对外文案没有内部构建号与技术实现说明

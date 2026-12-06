@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光明之魂资料站 · B 暗色攻略站 · 异次元森林</title>
+<style>
+  :root{
+    --bg:#0a0d12;--panel:#111721;--panel-2:#0e141d;
+    --line:#1f2937;--line-2:#2a3646;
+    --ink:#e8eef7;--muted:#94a3b8;--dim:#64748b;
+    --mint:#6ee7b7;--mint-deep:#2f8f72;--amber:#f2b45f;--blue:#7aa2f7;--red:#f07178;
+    --sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(110,231,183,.28)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* 顶栏 */
+  .top{position:sticky;top:0;z-index:40;background:rgba(10,13,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .top .wrap{height:58px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600}
+  .brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(145deg,#1c3a32,#0f1d24);border:1px solid #2c4a42;display:grid;place-items:center}
+  .brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--dim);font-weight:400;margin-top:-2px}
+  .nav{display:flex;gap:21px;font-size:13px;color:var(--muted)}
+  .nav a{padding:4px 0;position:relative}
+  .nav a:hover{color:var(--ink)}
+  .nav a.on{color:var(--ink)}
+  .nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:2px;background:var(--mint)}
+  .topsearch{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);border:1px solid var(--line);background:#0d1219;border-radius:8px;padding:7px 10px;min-width:180px}
+  .topsearch kbd{margin-left:auto;font-family:var(--mono);font-size:10px;border:1px solid var(--line-2);border-radius:3px;padding:0 5px;color:var(--muted)}
+  .progress{height:2px;background:#131b26;position:relative;overflow:hidden}
+  .progress i{display:block;height:100%;width:34%;background:linear-gradient(90deg,var(--mint-deep),var(--mint))}
+
+  /* 页头 */
+  .pagehead{padding:28px 0 22px;border-bottom:1px solid var(--line);background:radial-gradient(680px 240px at 22% 0%,rgba(110,231,183,.07),transparent 70%)}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);margin-bottom:12px}
+  .crumb a:hover{color:var(--mint)}
+  .crumb i{font-style:normal;color:#39465a}
+  .title-row{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .title-row h1{margin:0;font-size:clamp(27px,3vw,36px);font-weight:650;letter-spacing:-.01em;line-height:1.2}
+  .title-row .en{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:7px;font-weight:400}
+  .badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  .badge{font-size:10.5px;border:1px solid var(--line-2);color:#b6c4d4;border-radius:5px;padding:2px 8px;background:#0e141d}
+  .badge.mint{color:var(--mint);border-color:#2c5a49;background:rgba(110,231,183,.06)}
+  .badge.amber{color:var(--amber);border-color:#5c4522;background:rgba(242,180,95,.06)}
+  .badge.red{color:var(--red);border-color:#5c2f34;background:rgba(240,113,120,.06)}
+  .actions{margin-left:auto;display:flex;gap:8px}
+  .actions button{font-family:var(--sans);font-size:12px;color:var(--muted);background:#0f151e;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+  .actions button:hover{color:var(--ink);border-color:var(--line-2)}
+
+  /* 三栏 */
+  .layout{display:grid;grid-template-columns:192px minmax(0,1fr) 248px;gap:28px;padding:28px 0 20px;align-items:start}
+  .toc{position:sticky;top:86px;font-size:12px}
+  .toc h3{margin:0 0 10px;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.2em;color:var(--dim)}
+  .toc a{display:block;color:var(--muted);padding:5px 0 5px 11px;border-left:1px solid #223041;line-height:1.5}
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--mint);border-left-color:var(--mint);background:linear-gradient(90deg,rgba(110,231,183,.08),transparent)}
+  .toc .sub{padding-left:23px;font-size:11.5px;color:var(--dim)}
+  .toc .sub:hover{color:var(--muted)}
+  .toc .divider{height:1px;background:var(--line);margin:12px 0}
+
+  article{min-width:0}
+  .lead{
+    border:1px solid var(--line);border-left:3px solid var(--mint);
+    background:linear-gradient(90deg,rgba(110,231,183,.07),rgba(110,231,183,0) 62%);
+    border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:26px;
+    color:#c3cfdd;font-size:13.5px;
+  }
+  .lead b{color:var(--mint);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:28px}
+  .facts div{background:#0f151e;padding:11px 14px}
+  .facts b{display:block;font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:500}
+  .facts span{font-size:10.5px;color:var(--dim)}
+
+  h2.sec{margin:34px 0 12px;font-size:19px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:10px;scroll-margin-top:84px}
+  h2.sec .n{font-family:var(--mono);font-size:10px;color:var(--mint);letter-spacing:.08em;font-weight:400}
+  h2.sec small{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.14em;font-weight:400;margin-left:auto}
+  h3.sub{font-size:14px;margin:20px 0 8px;color:#d3deea;scroll-margin-top:84px}
+  p{margin:0 0 11px;color:#aebbcb;font-size:13.5px}
+  p b{color:var(--ink);font-weight:600}
+  ul.note{margin:8px 0 14px;padding:0 0 0 18px;color:#aebbcb;font-size:13.5px}
+  ul.note li{margin:5px 0}
+  ul.note b{color:var(--ink)}
+
+  .callout{
+    border:1px solid #5c4522;background:linear-gradient(180deg,rgba(242,180,95,.08),rgba(242,180,95,.02));
+    border-radius:9px;padding:12px 15px;color:#dcc9a8;font-size:13px;margin:12px 0 18px;
+    display:flex;gap:11px;
+  }
+  .callout .ic{flex:none;width:18px;height:18px;border:1px solid var(--amber);color:var(--amber);border-radius:4px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;margin-top:2px}
+  .callout b{color:var(--amber)}
+
+  .mush{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 16px}
+  .mush div{border:1px solid var(--line);background:#0f151e;border-radius:9px;padding:12px 14px}
+  .mush .nm{font-size:15px;letter-spacing:.04em}
+  .mush .fx{font-size:11.5px;color:var(--dim);margin-top:3px}
+  .mush .good .nm{color:var(--mint)}
+  .mush .bad .nm{color:var(--red)}
+
+  /* 表格 */
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .tbl th{text-align:left;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.14em;color:var(--dim);background:#0f151e;border-bottom:1px solid var(--line);padding:9px 13px}
+  .tbl td{padding:9px 13px;border-bottom:1px solid #18212d;color:#b3c0d0}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl tr:hover td{background:#121a24}
+  .tbl td:first-child{color:var(--ink)}
+  .tbl .r{text-align:right;font-family:var(--mono);font-size:11px;color:var(--mint)}
+
+  /* 地图卡 */
+  .floors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}
+  .floor{border:1px solid var(--line);background:#0d131b;border-radius:9px;padding:9px 11px;display:grid;grid-template-columns:76px 1fr;gap:11px;align-items:center}
+  .floor.hid{border-color:#4a3a20}
+  .floor .mini{width:76px;height:44px;background:#081019;border:1px solid #18212d;border-radius:4px}
+  .floor .mini svg{display:block;width:100%;height:100%}
+  .floor .ft{display:flex;align-items:baseline;gap:8px}
+  .floor .ft b{font-family:var(--mono);font-size:10px;color:var(--mint);font-weight:400;letter-spacing:.06em}
+  .floor.hid .ft b{color:var(--amber)}
+  .floor .ft span{font-size:12.5px;color:var(--ink)}
+  .floor .note{font-size:10.5px;color:var(--dim);margin-top:1px}
+  .floor .chk{margin-left:auto}
+
+  .boss{border:1px solid #4a3a20;background:linear-gradient(180deg,rgba(242,180,95,.05),transparent);border-radius:10px;padding:14px 16px;margin:12px 0 18px}
+  .boss .toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .boss .nm{font-size:16px;color:var(--amber);letter-spacing:.05em}
+  .boss .lv{font-family:var(--mono);font-size:10px;color:#8d7a4e}
+  .hp{height:8px;border-radius:4px;background:#241f16;border:1px solid #4a3a20;margin-top:10px;overflow:hidden}
+  .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9663f,#f2b45f)}
+  .phases{display:flex;gap:6px;margin-left:auto}
+  .phases span{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;border:1px solid var(--line-2);color:var(--dim)}
+  .phases span.on{border-color:#6b5127;color:var(--amber);background:rgba(242,180,95,.08)}
+
+  /* 侧栏 */
+  .rail{position:sticky;top:86px;display:flex;flex-direction:column;gap:14px}
+  .box{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .box h3{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.2em;color:var(--dim);display:flex;justify-content:space-between}
+  .box h3 span{color:var(--mint)}
+  .box .in{padding:10px 14px 12px}
+  .kv{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px dashed #1b2432;color:var(--muted)}
+  .kv:last-child{border-bottom:0}
+  .kv b{color:var(--ink);font-weight:500}
+  .box a.rel{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b7c4d3;padding:8px 14px;border-bottom:1px solid #18212d}
+  .box a.rel:last-child{border-bottom:0}
+  .box a.rel:hover{background:#141c27;color:var(--mint)}
+  .box a.rel .tag{font-family:var(--mono);font-size:8px;border:1px solid var(--line-2);border-radius:3px;padding:0 5px;color:var(--dim)}
+  .box .in p{font-size:12px;color:var(--dim);margin:0}
+  .box .in .link{display:inline-block;margin-top:8px;font-size:12px;color:var(--mint)}
+
+  .pager{display:flex;gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pager a{flex:1;border:1px solid var(--line);border-radius:9px;padding:12px 15px;background:#0f151e}
+  .pager a:hover{border-color:var(--line-2);background:#131b26}
+  .pager span{display:block;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.14em}
+  .pager b{display:block;font-size:13.5px;color:var(--ink);margin-top:3px;font-weight:500}
+  .pager a.next{text-align:right}
+
+  .foot{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 46px;color:var(--dim);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap}
+  .foot .spacer{flex:1}
+
+  .chk{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim);cursor:pointer}
+  .chk input{appearance:none;width:12px;height:12px;border:1px solid #3a4a5f;border-radius:3px;background:#0a1017;cursor:pointer;position:relative}
+  .chk input:checked{background:var(--mint-deep);border-color:var(--mint)}
+  .chk input:checked::after{content:"";position:absolute;left:3px;top:0;width:4px;height:7px;border:solid #06120e;border-width:0 2px 2px 0;transform:rotate(42deg)}
+
+  @media (max-width:1080px){
+    .layout{grid-template-columns:176px minmax(0,1fr)}
+    .rail{display:none}
+  }
+  @media (max-width:860px){
+    .nav,.topsearch{display:none}
+    .layout{grid-template-columns:1fr;padding-top:20px}
+    .toc{position:static;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+    .toc a{display:inline-block;border-left:0;padding:4px 8px;border:1px solid var(--line);border-radius:5px;margin:3px 3px 0 0}
+    .toc .sub{display:none}
+    .toc .divider{display:none}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .floors{grid-template-columns:1fr}
+    .mush{grid-template-columns:1fr}
+    .actions{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .pager{flex-direction:column}
+    .pager a.next{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="dark-home.html">
+      <span class="mark">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8L8 1.5Z" stroke="#6ee7b7" stroke-width="1.1"/><path d="M8 5 11 6.7v3.4L8 11.8 5 10.1V6.7L8 5Z" fill="#6ee7b7" fill-opacity=".35"/></svg>
+      </span>
+      <span>光明之魂资料站<small>SOUL ARCHIVE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="dark-home.html">检索</a>
+      <a class="on" href="dark-detail.html">攻略</a>
+      <a href="#">改版说明</a>
+      <a href="#">宝箱掉落</a>
+      <a href="#">逆向笔记</a>
+    </nav>
+    <div class="topsearch">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4"/></svg>
+      搜索资料
+      <kbd>/</kbd>
+    </div>
+  </div>
+  <div class="progress"><i></i></div>
+</header>
+
+<div class="pagehead">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="dark-home.html">首页</a><i>/</i><a href="#">攻略</a><i>/</i><span>Aera 4</span>
+    </div>
+    <div class="title-row">
+      <div>
+        <h1>异次元森林</h1>
+        <span class="en">FOREST OF DIFFERENT DIMENSION · AERA 04</span>
+        <div class="badges">
+          <span class="badge mint">10 层</span>
+          <span class="badge amber">隐藏宝箱</span>
+          <span class="badge red">Boss · 米夏艾拉</span>
+          <span class="badge">推荐 Lv.18+</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button">收藏</button>
+        <button type="button">打印</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="layout">
+
+    <aside class="toc">
+      <h3>本页目录</h3>
+      <a class="on" href="#before">进图前必看</a>
+      <a href="#mushroom">蘑菇别乱吃</a>
+      <a href="#hidden">隐藏宝箱</a>
+      <a href="#door">开门规则</a>
+      <a href="#floors">逐层地图</a>
+      <a class="sub" href="#floors">第 1—3 层</a>
+      <a class="sub" href="#floors">第 4—7 层</a>
+      <a class="sub" href="#floors">第 8—10 层</a>
+      <a href="#boss">Boss · 米夏艾拉</a>
+      <a href="#loot">宝箱与独占掉落</a>
+      <div class="divider"></div>
+      <a href="#related">相关条目</a>
+    </aside>
+
+    <article>
+
+      <div class="lead" id="before">
+        <b>进图前必看：</b>本关是全游戏唯一有「隐藏宝箱」的区域。第 4 层起所有宝箱都藏在墙边与树丛里，贴墙走、多砍树；Boss 半血后会提速，保留一次回复。
+      </div>
+
+      <div class="facts">
+        <div><b>10</b><span>楼层</span></div>
+        <div><b>Lv.18+</b><span>推荐等级</span></div>
+        <div><b>1</b><span>Boss</span></div>
+        <div><b>F8</b><span>独占怪</span></div>
+      </div>
+
+      <h2 class="sec" id="mushroom"><span class="n">01</span>蘑菇别乱吃<small>MUSHROOM</small></h2>
+      <div class="mush">
+        <div class="good">
+          <div class="nm">きのこ</div>
+          <div class="fx">平假名 · 回复 50 HP</div>
+        </div>
+        <div class="bad">
+          <div class="nm">キノコ</div>
+          <div class="fx">片假名 · 毒菇，持续掉血</div>
+        </div>
+      </div>
+      <p>两种蘑菇贴图几乎一样，<b>认字吃</b>。看到片假名直接绕开；中毒后去存档点，或提前备好解毒草。</p>
+
+      <h2 class="sec" id="hidden"><span class="n">02</span>隐藏宝箱<small>HIDDEN CHEST</small></h2>
+      <div class="callout">
+        <span class="ic">!</span>
+        <div><b>从第 4 层起</b>，普通宝箱全部转为隐藏：贴墙、钻树丛、砍开挡路的藤蔓。稀有物品出现率高于普通箱，值得反复扫图。</div>
+      </div>
+      <ul class="note">
+        <li>隐藏箱没有光效，靠近才有开箱提示。</li>
+        <li>第 5 层岔路、第 8 层各有一个高概率稀有箱。</li>
+        <li>全游戏只有本关有隐藏宝箱，其他区域不用贴墙。</li>
+      </ul>
+
+      <h2 class="sec" id="door"><span class="n">03</span>开门规则<small>DOOR LOGIC</small></h2>
+      <table class="tbl">
+        <thead><tr><th>楼层</th><th>条件</th><th style="text-align:right">备注</th></tr></thead>
+        <tbody>
+          <tr><td>F1—F3</td><td>击败本层全部敌人</td><td class="r">全灭开门</td></tr>
+          <tr><td>F4—F7</td><td>击败全部敌人 + 找到隐藏箱</td><td class="r">箱不计入</td></tr>
+          <tr><td>F8—F9</td><td>击败全部敌人</td><td class="r">会刷新藤蔓</td></tr>
+          <tr><td>F10</td><td>进入 Boss 房</td><td class="r">先存档</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec" id="floors"><span class="n">04</span>逐层地图<small>FLOOR 01 — 10</small></h2>
+      <div class="floors">
+        <div class="floor">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 36h20V20h24v16h22" fill="none" stroke="#4d8f4f" stroke-width="3"/><rect x="4" y="5" width="12" height="9" fill="#132a1d" stroke="#2f5a3c"/></svg></div>
+          <div>
+            <div class="ft"><b>F1</b><span>入口</span><span class="chk"><input type="checkbox" aria-label="标记 F1">已清</span></div>
+            <div class="note">全灭开门，先熟悉手感</div>
+          </div>
+        </div>
+        <div class="floor">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 8v18h22V12h22v20h22" fill="none" stroke="#4d8f4f" stroke-width="3"/><circle cx="18" cy="36" r="2.6" fill="#7fbf6a"/><circle cx="38" cy="7" r="2.6" fill="#e07a6a"/></svg></div>
+          <div>
+            <div class="ft"><b>F2</b><span>蘑菇区</span><span class="chk"><input type="checkbox" aria-label="标记 F2">已清</span></div>
+            <div class="note">认准平假名再吃</div>
+          </div>
+        </div>
+        <div class="floor">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 34h16V16h18v16h18V12h14" fill="none" stroke="#4d8f4f" stroke-width="3"/><rect x="28" y="4" width="9" height="14" fill="#132a1d" stroke="#2f5a3c"/></svg></div>
+          <div>
+            <div class="ft"><b>F3</b><span>树后的射手</span><span class="chk"><input type="checkbox" aria-label="标记 F3">已清</span></div>
+            <div class="note">先绕后处理远程</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 6v22h20V12h20v20h26" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="6" y="32" width="5" height="5" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F4</b><span>隐藏箱 · 开始</span><span class="chk"><input type="checkbox" aria-label="标记 F4">已清</span></div>
+            <div class="note">贴墙、砍树丛</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 20h20V8h20v12h18v20" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="3" y="32" width="5" height="5" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F5</b><span>岔路</span><span class="chk"><input type="checkbox" aria-label="标记 F5">已清</span></div>
+            <div class="note">稀有箱在左岔</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 36h22V22h18V8h26" fill="none" stroke="#b07a3f" stroke-width="2.4"/><rect x="18" y="2" width="5" height="12" fill="#132a1d" stroke="#2f5a3c"/><rect x="44" y="28" width="5" height="12" fill="#132a1d" stroke="#2f5a3c"/><rect x="52" y="18" width="5" height="5" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F6</b><span>窄道</span><span class="chk"><input type="checkbox" aria-label="标记 F6">已清</span></div>
+            <div class="note">别被前后夹住</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 10h16v18h20V10h18v18h12" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="26" y="36" width="6" height="4" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F7</b><span>全灭开门</span><span class="chk"><input type="checkbox" aria-label="标记 F7">已清</span></div>
+            <div class="note">适合补等级</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 34h20V14h18v18h18V8h10" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="5" y="4" width="5" height="5" fill="#f2b45f"/><rect x="48" y="36" width="5" height="5" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F8</b><span>双隐藏箱</span><span class="chk"><input type="checkbox" aria-label="标记 F8">已清</span></div>
+            <div class="note">独占怪 F8 也在本层</div>
+          </div>
+        </div>
+        <div class="floor hid">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 8h62v26H14" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="22" y="16" width="9" height="5" fill="#132a1d" stroke="#2f5a3c"/><rect x="44" y="22" width="9" height="5" fill="#132a1d" stroke="#2f5a3c"/></svg></div>
+          <div>
+            <div class="ft"><b>F9</b><span>长直道</span><span class="chk"><input type="checkbox" aria-label="标记 F9">已清</span></div>
+            <div class="note">远程压制，别站桩</div>
+          </div>
+        </div>
+        <div class="floor">
+          <div class="mini"><svg viewBox="0 0 76 44"><path d="M5 36h20V22h22v14h24" fill="none" stroke="#b07a3f" stroke-width="3"/><rect x="28" y="5" width="20" height="10" fill="#241a10" stroke="#8a5a2a"/><rect x="35" y="8" width="4" height="4" fill="#f2b45f"/></svg></div>
+          <div>
+            <div class="ft"><b>F10</b><span>Boss 房</span><span class="chk"><input type="checkbox" aria-label="标记 F10">已清</span></div>
+            <div class="note">进门先存档</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec" id="boss"><span class="n">05</span>Boss · 米夏艾拉<small>FOREST GUARDIAN</small></h2>
+      <div class="boss">
+        <div class="toprow">
+          <span class="nm">米夏艾拉</span>
+          <span class="lv">Lv.22 / FOREST GUARDIAN</span>
+          <span class="phases"><span class="on">PHASE 1</span><span>PHASE 2</span></span>
+        </div>
+        <div class="hp"><i></i></div>
+        <ul class="note" style="margin-top:12px">
+          <li><b>范围毒雾：</b>地面出现绿色孢子圈，先离开再输出。</li>
+          <li><b>召唤藤蔓：</b>优先清掉缠住脚踝的藤蔓，否则无法闪避。</li>
+          <li><b>半血二阶段：</b>毒雾频率提高，保留一次回复再打进半血。</li>
+        </ul>
+      </div>
+
+      <h2 class="sec" id="loot"><span class="n">06</span>宝箱与独占掉落<small>LOOT TABLE</small></h2>
+      <table class="tbl">
+        <thead><tr><th>物品</th><th>类型</th><th>来源</th><th style="text-align:right">稀有度</th></tr></thead>
+        <tbody>
+          <tr><td>精灵之弓</td><td>武器</td><td>隐藏箱</td><td class="r">稀有</td></tr>
+          <tr><td>皮帽 / 皮甲</td><td>防具</td><td>普通池</td><td class="r">常见</td></tr>
+          <tr><td>治愈药</td><td>消耗</td><td>普通池</td><td class="r">常见</td></tr>
+          <tr><td>铁矿石</td><td>素材</td><td>普通池</td><td class="r">常见</td></tr>
+          <tr><td>魂</td><td>素材</td><td>隐藏箱</td><td class="r">较高</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--dim)">＊ 示意数据，完整权重见「宝箱掉落表 · Aera 4」，单位 /256。</p>
+
+      <div class="pager">
+        <a href="#"><span>PREV · AREA 03</span><b>◀ 伊戈尔洞窟</b></a>
+        <a class="next" href="#"><span>NEXT · AREA 05</span><b>格拉布尔神殿 ▶</b></a>
+      </div>
+
+    </article>
+
+    <aside class="rail">
+      <div class="box">
+        <h3>本页信息 <span>INFO</span></h3>
+        <div class="in">
+          <div class="kv"><span>区域</span><b>Aera 4</b></div>
+          <div class="kv"><span>楼层</span><b>10</b></div>
+          <div class="kv"><span>推荐等级</span><b>Lv.18+</b></div>
+          <div class="kv"><span>独占怪</span><b>F8</b></div>
+          <div class="kv"><span>最后更新</span><b>2026-11-15</b></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>相关词条 <span>v86</span></h3>
+        <div class="in">
+          <p><b style="color:var(--mint)">心之 / 精神之</b> 提供受伤抗性，不加面板数值。</p>
+          <div class="kv"><span>心之</span><b>10%</b></div>
+          <div class="kv"><span>精神之</span><b>20%</b></div>
+          <div class="kv"><span>强化上限</span><b>+7</b></div>
+          <a class="link" href="dark-home.html">查看洗词条说明 →</a>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>相关条目 <span>RELATED</span></h3>
+        <a class="rel" href="#">宝箱掉落表 · Aera 4 <span class="tag" style="margin-left:auto">数据</span></a>
+        <a class="rel" href="#">伤害公式与加点 <span class="tag" style="margin-left:auto">逆向</span></a>
+        <a class="rel" href="dark-home.html">v86 洗词条说明 <span class="tag" style="margin-left:auto">改版</span></a>
+        <a class="rel" href="dark-home.html">返回检索首页 <span class="tag" style="margin-left:auto">HOME</span></a>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="foot">
+    <span>光明之魂资料站 · 方向 B / 暗色攻略站</span>
+    <span class="spacer"></span>
+    <span>静态视觉稿 · 内容取自交接文档与攻略</span>
+    <a href="index.html" style="color:var(--muted)">返回方向对比</a>
+  </footer>
+</main>
+
+</body>
+</html>

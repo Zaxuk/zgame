@@ -29,7 +29,7 @@ SHOP_IDS = (0x00000410, 0x00000490, 0x00000510, 0x00000590)
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "光明之魂_改版v3.gba")
-DST = os.path.join(HERE, "..", "成品", "光明之魂_改版v86_洗词条.gba")
+DST = os.path.join(HERE, "..", "成品", "光明之魂_改版v1.0_洗词条.gba")
 
 FONT_PAGES = [0x08469344, 0x08472D64, 0x0847C784, 0x084861A4, 0x0848FBC4]
 FONT_SLOTS = {"洗": 0x0FF, "词": 0x101, "条": 0x301}

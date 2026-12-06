@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光明之魂资料站 · C 明亮资料库 · 异次元森林</title>
+<style>
+  :root{
+    --paper:#f7f5ef;--paper-2:#fbf9f4;--surface:#fffdf8;
+    --ink:#23262b;--ink-2:#3d4148;--muted:#6f7379;--faint:#969a9f;
+    --line:#e3ded2;--line-2:#d5cfc0;
+    --accent:#9a3b2e;--accent-soft:#f2e6df;--blue:#456b7a;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"Cascadia Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.85;
+    background:
+      radial-gradient(900px 420px at 50% -10%,rgba(154,59,46,.04),transparent 65%),
+      repeating-linear-gradient(0deg,rgba(60,50,30,.012) 0 1px,transparent 1px 4px),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  ::selection{background:#ead6c9}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+  .top{border-bottom:1px solid var(--line);background:rgba(247,245,239,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .top .wrap{height:64px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .seal{width:31px;height:31px;flex:none;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:16px;line-height:1;border-radius:3px;background:linear-gradient(145deg,rgba(154,59,46,.06),transparent)}
+  .brand .nm{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.08em;line-height:1.2}
+  .brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--faint);font-weight:400;margin-top:1px}
+  .nav{display:flex;gap:24px;margin-left:auto;font-size:13px;color:var(--ink-2)}
+  .nav a{color:inherit;padding:4px 0;position:relative}
+  .nav a:hover{color:var(--accent);text-decoration:none}
+  .nav a.on{color:var(--ink)}
+  .nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:2px;background:var(--accent)}
+  .searchbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;color:var(--muted);font-size:12px;background:var(--surface)}
+  .searchbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  .pagehead{padding:24px 0 0}
+  .crumb{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--faint);margin-bottom:14px;flex-wrap:wrap}
+  .crumb a{color:var(--muted)}
+  .crumb i{font-style:normal;color:var(--line-2)}
+  .title-row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .title-row h1{margin:0;font-family:var(--serif);font-size:clamp(30px,3.6vw,40px);font-weight:700;letter-spacing:.08em;line-height:1.25}
+  .title-row .tag{font-size:11px;color:var(--accent);border:1px solid #d8b9b0;background:var(--accent-soft);border-radius:2px;padding:1px 8px;margin-bottom:7px}
+  .meta-line{display:flex;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:11.5px;margin-top:8px}
+  .meta-line b{color:var(--muted);font-weight:500}
+  .rule{height:2px;background:var(--ink);margin:16px 0 0;position:relative}
+  .rule::after{content:"";position:absolute;left:0;top:2px;width:120px;height:1px;background:var(--accent)}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:50px;padding:26px 0 10px;align-items:start}
+
+  /* 正文 */
+  .lead{font-size:15.5px;color:var(--ink-2);line-height:1.95;margin:0 0 18px}
+  .lead b{font-weight:700;color:var(--ink)}
+  .lead sup a{font-size:10px}
+  sup a{font-size:10px;color:var(--blue)}
+
+  .toc{border:1px solid var(--line);background:var(--paper-2);padding:14px 20px 12px;margin:20px 0 26px;width:100%}
+  .toc .th{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+  .toc .th span{font-family:var(--mono);font-size:9px;font-weight:400;color:var(--faint);letter-spacing:.14em}
+  .toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:30px;font-size:12.5px;color:var(--muted)}
+  .toc li{margin:3px 0;break-inside:avoid}
+  .toc a{color:var(--ink-2)}
+  .toc a:hover{color:var(--accent)}
+  .toc .num{font-family:var(--mono);font-size:10px;color:var(--faint);margin-right:5px}
+
+  article h2{
+    font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.05em;
+    margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line-2);
+    display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px;
+  }
+  article h2 .num{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);letter-spacing:.05em}
+  article h2 .edit{margin-left:auto;font-family:var(--sans);font-size:10.5px;font-weight:400;color:var(--faint);letter-spacing:.04em}
+  article h2 .edit:hover{color:var(--accent)}
+  article h3{font-family:var(--serif);font-size:15.5px;font-weight:700;margin:20px 0 6px;letter-spacing:.04em}
+  article p{margin:0 0 12px;color:var(--ink-2)}
+  article p b{font-weight:700;color:var(--ink)}
+  article ul{margin:6px 0 14px;padding:0 0 0 20px;color:var(--ink-2);font-size:14px}
+  article ul li{margin:5px 0}
+  article ul li::marker{color:var(--accent)}
+
+  .hint{
+    border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(154,59,46,.055),transparent 70%);
+    padding:12px 18px;margin:14px 0 20px;color:var(--ink-2);font-size:13.5px;
+  }
+  .hint b{color:var(--accent)}
+
+  .mush-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px}
+  .mush-grid div{border:1px solid var(--line);background:var(--surface);padding:12px 16px}
+  .mush-grid .nm{font-family:var(--serif);font-size:17px;letter-spacing:.06em}
+  .mush-grid .fx{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .mush-grid .good .nm{color:#3f6b46}
+  .mush-grid .bad .nm{color:var(--accent)}
+
+  /* wiki 表格 */
+  table.wt{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 20px;border:1px solid var(--line-2)}
+  table.wt caption{caption-side:top;text-align:left;font-size:11px;color:var(--faint);padding:0 0 6px;letter-spacing:.04em}
+  table.wt th{text-align:left;font-size:11.5px;font-weight:600;color:var(--ink-2);background:#f1ede3;border:1px solid var(--line-2);padding:8px 12px}
+  table.wt td{border:1px solid var(--line);padding:8px 12px;color:var(--ink-2);vertical-align:top}
+  table.wt tr:nth-child(even) td{background:rgba(255,253,248,.55)}
+  table.wt td b{color:var(--ink)}
+  table.wt .c{text-align:center}
+  table.wt .hid{color:var(--accent)}
+
+  /* 楼层图 */
+  .floor-map{border:1px solid var(--line-2);background:var(--surface);padding:14px 16px 10px;margin:10px 0 22px}
+  .floor-map .cap{font-size:11px;color:var(--faint);margin-top:8px;border-top:1px dotted var(--line-2);padding-top:8px}
+  .floor-map .row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .fm{border:1px solid var(--line);padding:6px;background:var(--paper-2)}
+  .fm.hid{border-color:#d9b9ae;background:#fbf3ef}
+  .fm .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--faint);margin-bottom:3px}
+  .fm.hid .lbl b{color:var(--accent)}
+  .fm svg{display:block;width:100%;height:34px}
+  .fm .t{font-size:9.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Boss */
+  .boss{border:1px solid var(--line-2);background:var(--surface);padding:16px 20px;margin:14px 0 20px}
+  .boss .brow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .boss .nm{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.06em}
+  .boss .lv{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.08em}
+  .boss .hp{height:7px;border:1px solid var(--line-2);background:#efe9dc;margin-top:10px}
+  .boss .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b06a4e,#d9a06f)}
+  .boss ul{margin:10px 0 0;font-size:13px}
+
+  .reflist{font-size:12.5px;color:var(--muted);padding-left:22px}
+  .reflist li{margin:4px 0}
+  .reflist a{color:var(--blue)}
+
+  .cats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:32px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--faint)}
+  .cats-bar a{font-size:11.5px;color:var(--blue);border:1px solid var(--line);background:var(--paper-2);padding:2px 9px;border-radius:2px}
+  .cats-bar a:hover{text-decoration:none;border-color:var(--line-2);color:var(--accent)}
+  .lastedit{margin-top:16px;font-size:11.5px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap}
+
+  /* 侧栏 */
+  .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:22px}
+  .infobox{border:1px solid var(--line-2);background:var(--surface);font-size:12px}
+  .infobox .hd{background:#f1ede3;border-bottom:1px solid var(--line-2);padding:9px 14px;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.1em;text-align:center}
+  .infobox .img{padding:12px 14px 4px;border-bottom:1px solid var(--line)}
+  .infobox .img svg{display:block;width:100%;height:auto}
+  .infobox .cap{font-size:9.5px;color:var(--faint);text-align:center;padding:6px 0 10px;border-bottom:1px solid var(--line);line-height:1.5}
+  .infobox table{width:100%;border-collapse:collapse}
+  .infobox th{width:82px;text-align:left;font-weight:600;color:var(--muted);font-size:11px;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .infobox td{color:var(--ink-2);padding:6px 10px;border-bottom:1px solid var(--line);font-size:11.5px;text-align:right}
+  .infobox tr:last-child th,.infobox tr:last-child td{border-bottom:0}
+  .infobox td b{color:var(--accent)}
+
+  .sbox{border:1px solid var(--line);background:var(--paper-2);padding:13px 15px}
+  .sbox h4{margin:0 0 9px;font-family:var(--serif);font-size:12.5px;letter-spacing:.1em}
+  .sbox .kv{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;color:var(--muted)}
+  .sbox .kv b{color:var(--ink-2);font-weight:600}
+  .sbox p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .sbox a{font-size:11.5px}
+  .sbox .links{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+
+  .prevnext{display:flex;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  .prevnext a{flex:1;border:1px solid var(--line);background:var(--surface);padding:10px 14px;color:var(--ink-2)}
+  .prevnext a:hover{border-color:var(--line-2);text-decoration:none}
+  .prevnext span{display:block;font-size:9.5px;color:var(--faint);font-family:var(--mono);letter-spacing:.1em}
+  .prevnext b{font-family:var(--serif);font-size:13.5px;font-weight:600}
+  .prevnext .next{text-align:right}
+
+  .foot{padding:34px 0 52px;color:var(--faint);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px}
+  .foot .spacer{flex:1}
+  .foot code{font-family:var(--mono)}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr;gap:34px}
+    .side{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+    .nav{display:none}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    .side{grid-template-columns:1fr}
+    .toc ol{columns:1}
+    .mush-grid{grid-template-columns:1fr}
+    .floor-map .row{grid-template-columns:repeat(2,1fr)}
+    .prevnext{flex-direction:column}
+    .prevnext .next{text-align:left}
+    .searchbtn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="light-home.html">
+      <span class="seal">魂</span>
+      <span><span class="nm">光明之魂资料馆</span><small>SHINING SOUL ARCHIVE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="light-home.html">首页</a>
+      <a class="on" href="light-detail.html">攻略</a>
+      <a href="#">改版说明</a>
+      <a href="#">宝箱与数据</a>
+      <a href="#">逆向笔记</a>
+      <a href="#">存档工具</a>
+    </nav>
+    <a class="searchbtn" href="light-home.html">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4"/></svg>
+      检索
+    </a>
+  </div>
+</header>
+
+<div class="wrap pagehead">
+  <div class="crumb">
+    <a href="light-home.html">首页</a><i>›</i><a href="light-detail.html">攻略</a><i>›</i><span>Aera 4</span><i>›</i><span>异次元森林</span>
+  </div>
+  <div class="title-row">
+    <h1>异次元森林</h1>
+    <span class="tag">攻略</span>
+  </div>
+  <div class="meta-line">
+    <span>其他语言名：<b>Forest of Different Dimension</b></span>
+    <span>区域编号：<b>Aera 4</b></span>
+    <span>最后修订：<b>2026-11-15</b></span>
+  </div>
+  <div class="rule"></div>
+</div>
+
+<main class="wrap">
+  <div class="layout">
+
+    <article>
+      <p class="lead">
+        <b>异次元森林</b>是《光明之魂》的第四个区域，共 10 层，Boss 为米夏艾拉。
+        该区域是全游戏唯一出现<b>隐藏宝箱</b>的地点：自第 4 层起，所有普通宝箱都藏在墙边与树丛中<sup><a href="#r1">[1]</a></sup>。
+        本页整理进图前准备、逐层要点、Boss 处理与掉落信息。
+      </p>
+
+      <div class="toc">
+        <div class="th">目录 <span>CONTENTS</span></div>
+        <ol>
+          <li><a href="#s1"><span class="num">1</span>进图前必看</a></li>
+          <li><a href="#s2"><span class="num">2</span>蘑菇别乱吃</a></li>
+          <li><a href="#s3"><span class="num">3</span>隐藏宝箱</a></li>
+          <li><a href="#s4"><span class="num">4</span>逐层地图</a></li>
+          <li><a href="#s5"><span class="num">5</span>Boss · 米夏艾拉</a></li>
+          <li><a href="#s6"><span class="num">6</span>宝箱与独占掉落</a></li>
+          <li><a href="#s7"><span class="num">7</span>注释</a></li>
+          <li><a href="#s8"><span class="num">8</span>参考资料</a></li>
+        </ol>
+      </div>
+
+      <h2 id="s1"><span class="num">1</span>进图前必看 <a class="edit" href="#">编辑</a></h2>
+      <div class="hint">
+        <b>本关是全游戏唯一有隐藏宝箱的区域。</b>第 4 层起宝箱全部隐藏，贴墙走、多砍树；Boss 半血后会提速，保留一次回复再打进二阶段。
+      </div>
+      <ul>
+        <li>推荐等级 <b>Lv.18 以上</b>，远程角色注意窄道走位。</li>
+        <li>带好<b>解毒草</b>，或记住平假名 / 片假名蘑菇的区别。</li>
+        <li>F10 进门就是 Boss 房，进门前确认存档。</li>
+      </ul>
+
+      <h2 id="s2"><span class="num">2</span>蘑菇别乱吃 <a class="edit" href="#">编辑</a></h2>
+      <div class="mush-grid">
+        <div class="good">
+          <div class="nm">きのこ</div>
+          <div class="fx">平假名 · 回复 50 HP</div>
+        </div>
+        <div class="bad">
+          <div class="nm">キノコ</div>
+          <div class="fx">片假名 · 毒菇，持续掉血</div>
+        </div>
+      </div>
+      <p>两种蘑菇的贴图几乎一致，区别只在名字的假名写法。看到片假名「キノコ」直接绕开；中毒后前往存档点，或使用解毒草。</p>
+
+      <h2 id="s3"><span class="num">3</span>隐藏宝箱 <a class="edit" href="#">编辑</a></h2>
+      <p>自第 4 层起，普通宝箱不再直接摆在路中间，而是藏在墙边、树丛与藤蔓之后。隐藏箱没有光效，靠近才会出现开箱提示；稀有物品出现率高于普通箱，值得反复扫图<sup><a href="#r2">[2]</a></sup>。</p>
+      <ul>
+        <li>第 5 层岔路左侧、第 8 层各有一个高概率稀有箱。</li>
+        <li>全游戏只有本关有隐藏宝箱，其他区域不必贴墙。</li>
+        <li>开箱动画期间仍会被敌人攻击，清场后再开更稳。</li>
+      </ul>
+
+      <h2 id="s4"><span class="num">4</span>逐层地图 <a class="edit" href="#">编辑</a></h2>
+      <div class="floor-map">
+        <div class="row">
+          <div class="fm">
+            <div class="lbl"><b>F1</b><span>入口</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 28h20V16h24v12h22" fill="none" stroke="#7c8b74" stroke-width="2.4"/><rect x="4" y="4" width="12" height="8" fill="#eee8da" stroke="#c9c2b2"/></svg>
+            <div class="t">全灭开门</div>
+          </div>
+          <div class="fm">
+            <div class="lbl"><b>F2</b><span>蘑菇</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 6v14h22V8h22v16h22" fill="none" stroke="#7c8b74" stroke-width="2.4"/><circle cx="18" cy="27" r="2.4" fill="#7d9b74"/><circle cx="38" cy="6" r="2.4" fill="#b57363"/></svg>
+            <div class="t">认字吃菇</div>
+          </div>
+          <div class="fm">
+            <div class="lbl"><b>F3</b><span>射手</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 27h16V13h18v14h18V10h14" fill="none" stroke="#7c8b74" stroke-width="2.4"/><rect x="28" y="3" width="9" height="12" fill="#eee8da" stroke="#c9c2b2"/></svg>
+            <div class="t">先绕后</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F4</b><span>隐藏</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 5v17h20V9h20v18h26" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="6" y="25" width="4" height="4" fill="#a63f31"/></svg>
+            <div class="t">开始全隐藏</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F5</b><span>岔路</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 16h20V6h20v12h18v14" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="3" y="25" width="4" height="4" fill="#a63f31"/></svg>
+            <div class="t">稀有箱在左岔</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F6</b><span>窄道</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 28h22V17h18V6h26" fill="none" stroke="#a2705f" stroke-width="2"/><rect x="18" y="2" width="4" height="10" fill="#eee8da" stroke="#c9c2b2"/><rect x="44" y="21" width="4" height="10" fill="#eee8da" stroke="#c9c2b2"/></svg>
+            <div class="t">别被夹住</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F7</b><span>全灭</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 8h16v14h20V8h18v14h12" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="26" y="28" width="5" height="3" fill="#a63f31"/></svg>
+            <div class="t">适合补等级</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F8</b><span>双箱</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 27h20V11h18v14h18V6h10" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="5" y="3" width="4" height="4" fill="#a63f31"/><rect x="48" y="28" width="4" height="4" fill="#a63f31"/></svg>
+            <div class="t">独占怪同层</div>
+          </div>
+          <div class="fm hid">
+            <div class="lbl"><b>F9</b><span>长道</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 6h62v22H14" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="22" y="12" width="8" height="4" fill="#eee8da" stroke="#c9c2b2"/><rect x="44" y="17" width="8" height="4" fill="#eee8da" stroke="#c9c2b2"/></svg>
+            <div class="t">远程压制</div>
+          </div>
+          <div class="fm">
+            <div class="lbl"><b>F10</b><span>Boss</span></div>
+            <svg viewBox="0 0 76 34"><path d="M5 28h20V17h22v11h24" fill="none" stroke="#a2705f" stroke-width="2.4"/><rect x="28" y="4" width="20" height="9" fill="#f0e4d6" stroke="#b98c74"/><rect x="35" y="6" width="4" height="4" fill="#a63f31"/></svg>
+            <div class="t">进门先存档</div>
+          </div>
+        </div>
+        <div class="cap">图 1：异次元森林逐层结构示意。红色楼层（F4—F9）为隐藏宝箱层，完整走法与敌人配置见参考攻略。<sup><a href="#r2">[2]</a></sup></div>
+      </div>
+
+      <h2 id="s5"><span class="num">5</span>Boss · 米夏艾拉 <a class="edit" href="#">编辑</a></h2>
+      <div class="boss">
+        <div class="brow">
+          <span class="nm">米夏艾拉</span>
+          <span class="lv">Lv.22 / FOREST GUARDIAN</span>
+        </div>
+        <div class="hp"><i></i></div>
+        <ul>
+          <li><b>范围毒雾：</b>地面出现绿色孢子圈，先离开再输出。</li>
+          <li><b>召唤藤蔓：</b>优先清掉缠住脚踝的藤蔓，否则无法闪避。</li>
+          <li><b>半血二阶段：</b>毒雾频率提高，建议保留一次回复再打进半血。</li>
+        </ul>
+      </div>
+
+      <h2 id="s6"><span class="num">6</span>宝箱与独占掉落 <a class="edit" href="#">编辑</a></h2>
+      <table class="wt">
+        <caption>表 1：Aera 4 宝箱池（示意，完整权重见宝箱掉落表）</caption>
+        <thead>
+          <tr><th>物品</th><th>类型</th><th>来源</th><th class="c">稀有度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>精灵之弓</td><td>武器</td><td>隐藏箱</td><td class="c hid">稀有</td></tr>
+          <tr><td>皮帽 / 皮甲</td><td>防具</td><td>普通池</td><td class="c">常见</td></tr>
+          <tr><td>治愈药</td><td>消耗</td><td>普通池</td><td class="c">常见</td></tr>
+          <tr><td>铁矿石</td><td>素材</td><td>普通池</td><td class="c">常见</td></tr>
+          <tr><td>魂</td><td>素材</td><td>隐藏箱</td><td class="c hid">较高</td></tr>
+        </tbody>
+      </table>
+
+      <h3>与改版的关联</h3>
+      <p>v86 起，铁匠处可花费 1000G 重 roll 装备词条。本关反复刷隐藏箱得到的装备，适合用来洗出「心之 / 精神之」——两者提供受伤（硬直）抗性，但<b>不加面板数值</b>，也不是暴击<sup><a href="#r1">[1]</a></sup>。</p>
+
+      <h2 id="s7"><span class="num">7</span>注释 <a class="edit" href="#">编辑</a></h2>
+      <ol class="reflist">
+        <li id="r1">仓库《光明之魂改版 / 交接文档.md》，v86 词条与强化规则。</li>
+        <li id="r2">仓库《光明之魂1-异次元森林-攻略.html》，逐层地图与 Boss 标注。</li>
+      </ol>
+
+      <h2 id="s8"><span class="num">8</span>参考资料 <a class="edit" href="#">编辑</a></h2>
+      <ul>
+        <li>《光明之魂1》宝箱掉落表（弓箭手视角），Aera 4 章节。</li>
+        <li>《光明之魂_ROM逆向说明.md》，存档结构与词条字段。</li>
+      </ul>
+
+      <div class="cats-bar">
+        <span>分类：</span>
+        <a href="#">攻略</a>
+        <a href="#">Aera 4</a>
+        <a href="#">隐藏宝箱</a>
+        <a href="#">Boss</a>
+      </div>
+
+      <div class="lastedit">
+        <span>本页最后修订于 2026-11-15 22:41（UTC+8）。</span>
+        <span>修订次数：12 次。</span>
+      </div>
+
+      <div class="prevnext">
+        <a href="#"><span>上一篇 · AREA 03</span><b>◀ 伊戈尔洞窟</b></a>
+        <a class="next" href="#"><span>下一篇 · AREA 05</span><b>格拉布尔神殿 ▶</b></a>
+      </div>
+    </article>
+
+    <aside class="side">
+      <div class="infobox">
+        <div class="hd">异次元森林</div>
+        <div class="img">
+          <svg viewBox="0 0 240 132" role="img" aria-label="异次元森林区域示意图">
+            <rect x="0" y="0" width="240" height="132" fill="#f4efe4"/>
+            <path d="M0 96c34-18 52-6 78-20s44-34 76-30 56 26 86 18v68H0Z" fill="#e7eadc"/>
+            <path d="M22 104V64l14-8 6-20 14 8 4-16 12 10 12-12 5 22 16 6 6 16 12 8v26" fill="none" stroke="#7d9b74" stroke-width="2"/>
+            <path d="M96 122V96l10-6 10 8v24M150 122V94l12-8 10 12v24" fill="none" stroke="#9aa98a" stroke-width="1.6"/>
+            <circle cx="178" cy="34" r="12" fill="none" stroke="#b57363" stroke-width="1.6"/>
+            <text x="178" y="38" font-size="10" fill="#a63f31" text-anchor="middle" font-family="serif">F10</text>
+            <text x="24" y="128" font-size="9" fill="#7c776d" font-family="monospace">AREA 04</text>
+          </svg>
+        </div>
+        <div class="cap">异次元森林区域示意</div>
+        <table>
+          <tr><th>编号</th><td>Aera 4</td></tr>
+          <tr><th>层数</th><td>10</td></tr>
+          <tr><th>Boss</th><td>米夏艾拉</td></tr>
+          <tr><th>推荐等级</th><td>Lv.18+</td></tr>
+          <tr><th>隐藏宝箱</th><td><b>有</b></td></tr>
+          <tr><th>独占怪</th><td>F8</td></tr>
+          <tr><th>存档点</th><td>F1 / F10</td></tr>
+        </table>
+      </div>
+
+      <div class="sbox">
+        <h4>本页涉及改版</h4>
+        <div class="kv"><span>版本</span><b>v86</b></div>
+        <div class="kv"><span>心之</span><b>受伤抗性 10%</b></div>
+        <div class="kv"><span>精神之</span><b>受伤抗性 20%</b></div>
+        <div class="kv"><span>强化上限</span><b>+7</b></div>
+        <p style="margin-top:8px">词条不加面板数值；洗词条 1000G/次，全部装备槽可洗。</p>
+      </div>
+
+      <div class="sbox">
+        <h4>相关条目</h4>
+        <div class="links">
+          <a href="#">宝箱掉落表 · Aera 4</a>
+          <a href="#">伤害公式与属性收益</a>
+          <a href="#">v86 洗词条说明</a>
+          <a href="light-home.html">← 返回资料馆首页</a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="foot">
+    <span>光明之魂资料馆 · 视觉方向 C / 明亮资料库</span>
+    <span class="spacer"></span>
+    <span>静态视觉稿 · 内容取自交接文档与攻略</span>
+    <a href="index.html">返回方向对比</a>
+  </footer>
+</main>
+
+</body>
+</html>

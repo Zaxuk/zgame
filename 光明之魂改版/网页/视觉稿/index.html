@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光明之魂资料站 · 视觉方向对比</title>
+<style>
+  :root{
+    --bg:#0c0e12;
+    --panel:#12151b;
+    --panel-2:#171b23;
+    --line:#262c38;
+    --line-soft:#1d222c;
+    --ink:#e8ebf2;
+    --muted:#8e98aa;
+    --dim:#5d6678;
+    --gold:#d9b36c;
+    --a:#8ee27a;
+    --b:#6ee7b7;
+    --c:#e6d9c2;
+    --sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 15% -10%,rgba(217,179,108,.08),transparent 60%),
+      radial-gradient(900px 500px at 90% 0%,rgba(110,231,183,.05),transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line-soft);
+    background:rgba(12,14,18,.82);backdrop-filter:blur(14px);
+  }
+  .top .wrap{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.02em}
+  .brand svg{display:block}
+  .brand small{display:block;color:var(--dim);font-size:10px;letter-spacing:.22em;font-weight:400;margin-top:-3px}
+  .nav{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  .tag{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--dim)}
+
+  /* ---------- intro ---------- */
+  .hero{padding:64px 0 20px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:18px}
+  h1{
+    margin:0;font-family:var(--serif);font-weight:700;letter-spacing:.02em;
+    font-size:clamp(34px,4.4vw,54px);line-height:1.2;
+  }
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{margin:18px 0 0;max-width:640px;color:var(--muted);font-size:14.5px}
+  .lede b{color:var(--ink);font-weight:500}
+  .legend{display:grid;gap:10px;min-width:230px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel),#0e1116)}
+  .legend div{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:2px;flex:none}
+  .dot.a{background:var(--a);box-shadow:0 0 12px rgba(142,226,122,.5)}
+  .dot.b{background:var(--b);box-shadow:0 0 12px rgba(110,231,183,.4)}
+  .dot.c{background:var(--c);box-shadow:0 0 12px rgba(230,217,194,.4)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+  .card{
+    border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel),#0e1015);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#39404f;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .shot{
+    position:relative;width:100%;background:#000;overflow:hidden;
+    border-bottom:1px solid var(--line);aspect-ratio:16/10;
+  }
+  .shot iframe{
+    position:absolute;top:0;left:0;width:1440px;height:900px;border:0;
+    transform-origin:top left;pointer-events:none;background:#fff;
+  }
+  .shot .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,12,16,.55));pointer-events:none}
+  .badge{
+    position:absolute;left:14px;top:14px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    padding:5px 10px;border-radius:4px;background:rgba(10,12,16,.78);border:1px solid rgba(255,255,255,.16);color:#fff;
+  }
+  .card-body{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
+  .card h2{margin:0;font-family:var(--serif);font-size:21px;letter-spacing:.01em}
+  .card .subtitle{color:var(--dim);font-size:11px;letter-spacing:.16em;font-family:var(--mono);margin-top:5px;text-transform:uppercase}
+  .card p{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.75}
+  .card p b{color:var(--ink);font-weight:500}
+  .specs{margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px}
+  .specs div{display:flex;gap:10px;font-size:12px}
+  .specs dt{color:var(--dim);width:52px;flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding-top:2px}
+  .specs dd{margin:0;color:#b9c1cf}
+  .links{margin-top:auto;padding-top:18px;display:flex;gap:10px}
+  .links a{
+    flex:1;text-align:center;font-size:12.5px;padding:9px 10px;border-radius:8px;
+    border:1px solid var(--line);color:#cdd3de;transition:.2s;background:rgba(255,255,255,.02);
+  }
+  .links a:hover{background:rgba(255,255,255,.07);border-color:#4a5364;color:#fff}
+  .links a.primary{background:#e8ebf2;border-color:#e8ebf2;color:#101318;font-weight:600}
+  .links a.primary:hover{background:#fff}
+
+  /* ---------- table ---------- */
+  .section-title{display:flex;align-items:baseline;gap:14px;margin:72px 0 20px}
+  .section-title h3{margin:0;font-family:var(--serif);font-size:24px;font-weight:600}
+  .section-title span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--dim)}
+  .cmp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:13px 18px;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+  th{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--dim);background:#0e1116}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:var(--muted);white-space:nowrap;width:110px}
+  td strong{font-weight:600}
+  .pa{color:var(--a)} .pb{color:var(--b)} .pc{color:var(--c)}
+
+  .note{
+    margin-top:26px;border:1px solid var(--line);border-left:3px solid var(--gold);
+    background:linear-gradient(90deg,rgba(217,179,108,.06),transparent);
+    padding:16px 20px;border-radius:0 10px 10px 0;font-size:12.5px;color:var(--muted);
+  }
+  .note b{color:var(--ink)}
+  footer{margin-top:70px;border-top:1px solid var(--line-soft);padding:26px 0 46px;color:var(--dim);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap}
+  footer code{font-family:var(--mono);color:#9aa5b6}
+
+  @media (max-width:980px){
+    .cards{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr;align-items:start}
+    .legend{grid-template-columns:repeat(3,1fr);min-width:0}
+    .nav{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .hero{padding-top:42px}
+    .legend{grid-template-columns:1fr}
+    .cmp{overflow-x:auto}
+    table{min-width:680px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M13 1.8 23 7.4v11.2L13 24.2 3 18.6V7.4L13 1.8Z" stroke="#d9b36c" stroke-width="1.2"/>
+        <path d="M13 7.2 18 10v5.8L13 18.6 8 15.8V10l5-2.8Z" fill="#d9b36c" fill-opacity=".22" stroke="#d9b36c" stroke-width=".8"/>
+      </svg>
+      <span>光明之魂资料站<small>VISUAL DIRECTIONS</small></span>
+    </div>
+    <nav class="nav">
+      <a href="#a">A · 复古 GBA</a>
+      <a href="#b">B · 暗色攻略</a>
+      <a href="#c">C · 明亮资料库</a>
+      <a href="#compare">横向对比</a>
+    </nav>
+    <span class="tag">3 方向 / 6 画面</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">SHINING SOUL · GBA 改版资料检索</div>
+      <h1>同一个资料库，<br>三种<em>视觉取向</em></h1>
+      <p class="lede">
+        面向《光明之魂》单一作品的资料站：攻略、改版说明、宝箱表、逆向笔记与存档工具。
+        下面三套稿都使用同一批真实内容（<b>异次元森林攻略</b>、<b>v86 洗词条</b>），
+        只改变视觉语言、信息密度与阅读节奏，便于直接比较取舍。
+      </p>
+    </div>
+    <div class="legend">
+      <div><span class="dot a"></span>A · 氛围优先，像在掌机上查资料</div>
+      <div><span class="dot b"></span>B · 效率优先，边玩边查的工具感</div>
+      <div><span class="dot c"></span>C · 可信优先，可长期维护的 wiki</div>
+    </div>
+  </section>
+
+  <section class="cards">
+
+    <!-- A -->
+    <article class="card" id="a">
+      <div class="shot">
+        <span class="badge">A · GBA RETRO</span>
+        <iframe src="gba-home.html" title="复古 GBA 方向首页预览" loading="lazy" scrolling="no"></iframe>
+        <div class="veil"></div>
+      </div>
+      <div class="card-body">
+        <h2>复古 GBA 质感</h2>
+        <div class="subtitle">Handheld shell · pixel UI</div>
+        <p>把整站装进一台掌机：外壳、D-pad、A/B 键、LCD 绿、扫描线与像素边框。导航做成游戏菜单，检索框就是对话框。<b>第一眼最有记忆点</b>。</p>
+        <div class="specs">
+          <div><dt>色彩</dt><dd>墨绿底 / LCD 荧光绿 / 琥珀金</dd></div>
+          <div><dt>字体</dt><dd>宋体像素化 + 等宽英文</dd></div>
+          <div><dt>取舍</dt><dd>长文阅读与信息密度受限；内容需收进「屏幕」内滚动，移动端要收起外壳。</dd></div>
+        </div>
+        <div class="links">
+          <a class="primary" href="gba-home.html">首页稿</a>
+          <a href="gba-detail.html">详情稿</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- B -->
+    <article class="card" id="b">
+      <div class="shot">
+        <span class="badge">B · DARK GUIDE</span>
+        <iframe src="dark-home.html" title="暗色攻略站方向首页预览" loading="lazy" scrolling="no"></iframe>
+        <div class="veil"></div>
+      </div>
+      <div class="card-body">
+        <h2>暗色攻略站</h2>
+        <div class="subtitle">Dense panels · quick lookup</div>
+        <p>深色面板 + 卡片栅格，首屏就是搜索和快捷入口。三栏详情、粘性目录、层进度与速查表，<b>为「一只手拿掌机、一只手查页面」设计</b>。</p>
+        <div class="specs">
+          <div><dt>色彩</dt><dd>近黑蓝底 / 薄荷绿 / 琥珀强调</dd></div>
+          <div><dt>字体</dt><dd>无衬线 + 等宽数据标签</dd></div>
+          <div><dt>取舍</dt><dd>效率最高，但观感偏「工具」，资料库的沉淀感与品牌气质较弱。</dd></div>
+        </div>
+        <div class="links">
+          <a class="primary" href="dark-home.html">首页稿</a>
+          <a href="dark-detail.html">详情稿</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- C -->
+    <article class="card" id="c">
+      <div class="shot">
+        <span class="badge">C · LIGHT WIKI</span>
+        <iframe src="light-home.html" title="明亮资料库方向首页预览" loading="lazy" scrolling="no"></iframe>
+        <div class="veil"></div>
+      </div>
+      <div class="card-body">
+        <h2>明亮资料库</h2>
+        <div class="subtitle">Paper tone · wiki typography</div>
+        <p>浅纸色背景、衬线标题、细分隔线与信息框，接近 wiki / 文档站。搜索居中、目录规整、修订信息明确，<b>适合长期沉淀与引用</b>。</p>
+        <div class="specs">
+          <div><dt>色彩</dt><dd>暖白纸 / 墨黑 / 砖红点缀</dd></div>
+          <div><dt>字体</dt><dd>宋体标题 + 无衬线正文</dd></div>
+          <div><dt>取舍</dt><dd>耐读可信，但游戏氛围最弱，首屏检索的「冲击力」不如前两套。</dd></div>
+        </div>
+        <div class="links">
+          <a class="primary" href="light-home.html">首页稿</a>
+          <a href="light-detail.html">详情稿</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section id="compare">
+    <div class="section-title">
+      <h3>横向对比</h3>
+      <span>TRADE-OFFS</span>
+    </div>
+    <div class="cmp">
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th class="pa">A · 复古 GBA</th>
+            <th class="pb">B · 暗色攻略站</th>
+            <th class="pc">C · 明亮资料库</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>首屏印象</td>
+            <td>强，像打开一台掌机</td>
+            <td>快，搜索框即入口</td>
+            <td>稳，像正式出版物</td>
+          </tr>
+          <tr>
+            <td>信息密度</td>
+            <td>低—中，受「屏幕」限制</td>
+            <td>高，卡片 + 三栏 + 速查</td>
+            <td>中，留白换可读性</td>
+          </tr>
+          <tr>
+            <td>长文阅读</td>
+            <td>一般，嵌套滚动易疲劳</td>
+            <td>好，粘性目录与短段落</td>
+            <td>最好，脚注、信息框、修订记录</td>
+          </tr>
+          <tr>
+            <td>移动端</td>
+            <td>需隐藏外壳，成本最高</td>
+            <td>天然适配，卡片单列即可</td>
+            <td>适配简单，表格需横向滚动</td>
+          </tr>
+          <tr>
+            <td>扩展成本</td>
+            <td>每加一种内容都要设计像素组件</td>
+            <td>组件化最顺，加卡片即可</td>
+            <td>模板化最顺，加条目即可</td>
+          </tr>
+          <tr>
+            <td>最适合</td>
+            <td>作为「改版项目主页 / 纪念页」</td>
+            <td>作为日常检索主站</td>
+            <td>作为长期资料库与引用来源</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>怎么选：</b>若只选一套做主站，建议 <b>B 的检索效率</b> + <b>C 的详情排版</b>；
+      A 更适合作为一个入口彩蛋或「关于本改版」的单页，而不是承载全部长文。
+      三稿均为纯静态视觉稿，搜索、筛选、目录跳转均为示意，未接真实数据。
+    </div>
+  </section>
+
+  <footer>
+    <span>光明之魂资料站 · 视觉方向稿</span>
+    <span>内容取自 <code>交接文档.md</code> / <code>光明之魂1-异次元森林-攻略.html</code> / <code>光明之魂_宝箱掉落表.md</code></span>
+    <span>无外部依赖，可直接以 file:// 打开</span>
+  </footer>
+
+</main>
+
+<script>
+  // 将 1440×900 的页面按卡片宽度等比缩放，作为静态预览
+  (function () {
+    var frames = document.querySelectorAll('.shot iframe');
+    function fit() {
+      frames.forEach(function (f) {
+        var w = f.parentElement.clientWidth;
+        if (!w) return;
+        f.style.transform = 'scale(' + (w / 1440) + ')';
+      });
+    }
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

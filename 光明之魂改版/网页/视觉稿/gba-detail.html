@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光明之魂资料站 · A 复古 GBA · 异次元森林</title>
+<style>
+  :root{
+    --lcd:#0c1a11;
+    --ink:#d6ecc4;
+    --ink-dim:#8aa886;
+    --ink-faint:#5b765c;
+    --green:#a6f07e;
+    --green-deep:#4f9a45;
+    --gold:#f0c96a;
+    --red:#ff7d6e;
+    --blue:#7fc9ee;
+    --line:#2f4a35;
+    --line-soft:#22382a;
+    --pixel:"SimSun","宋体","MS Song",monospace;
+    --mono:"Cascadia Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 50% 0%,rgba(94,140,74,.10),transparent 65%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+      #080a09;
+    display:flex;align-items:center;justify-content:center;
+    padding:38px 20px;
+    font-family:var(--pixel);
+    -webkit-font-smoothing:none;
+    text-rendering:optimizeSpeed;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--green);color:#08110a}
+
+  .device{
+    width:min(1040px,100%);
+    border-radius:28px 28px 46px 46px;
+    padding:16px 22px 24px;
+    background:linear-gradient(150deg,#4a505c 0%,#2b3039 22%,#1b1f26 60%,#2b3039 100%);
+    box-shadow:
+      0 2px 0 rgba(255,255,255,.14) inset,
+      0 -3px 0 rgba(0,0,0,.6) inset,
+      0 40px 90px rgba(0,0,0,.7),
+      0 0 0 1px #0a0c0f;
+    position:relative;
+  }
+  .device::before{content:"";position:absolute;inset:8px;border-radius:22px 22px 40px 40px;border:1px solid rgba(255,255,255,.05);pointer-events:none}
+  .deck-top{display:flex;align-items:center;gap:10px;padding:2px 8px 12px;color:#8f97a6;font-family:var(--mono);font-size:9px;letter-spacing:.32em}
+  .led{width:7px;height:7px;border-radius:50%;background:#7ef07a;box-shadow:0 0 8px #7ef07a,0 0 2px #fff inset;animation:led 2.6s infinite}
+  @keyframes led{0%,86%{opacity:1}90%,94%{opacity:.35}100%{opacity:1}}
+  .deck-top .spacer{flex:1}
+  .deck-top .model{color:#6c7484;letter-spacing:.2em}
+
+  .bezel{background:#0a0c0a;border-radius:9px;padding:10px;box-shadow:0 0 0 1px #434a57,0 0 0 4px #171b21,0 8px 20px rgba(0,0,0,.65) inset}
+  .screen{
+    position:relative;height:624px;border-radius:3px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#16301e 0%,var(--lcd) 55%,#071009 100%);
+    box-shadow:0 0 42px rgba(96,196,96,.12) inset;
+  }
+  .scan{
+    position:absolute;inset:0;z-index:30;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px),
+      radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.46) 100%);
+    mix-blend-mode:multiply;
+  }
+  .screen-scroll{
+    position:relative;z-index:5;height:100%;overflow-y:auto;overflow-x:hidden;
+    padding:16px 22px 12px;scrollbar-width:thin;scrollbar-color:#3e6a44 transparent;
+  }
+  .screen-scroll::-webkit-scrollbar{width:8px}
+  .screen-scroll::-webkit-scrollbar-thumb{background:#35603c;border:2px solid #0c1a11}
+  .scrollhint{
+    position:absolute;right:16px;bottom:12px;z-index:35;
+    font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--green);
+    background:rgba(6,16,10,.86);border:1px solid #31502f;padding:3px 8px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .scrollhint i{font-style:normal;animation:nudge2 .9s steps(2) infinite}
+  @keyframes nudge2{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(2px);opacity:.5}}
+
+  .status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-faint);border-bottom:1px solid var(--line-soft);padding-bottom:8px}
+  .status .blip{width:5px;height:5px;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+  .status .spacer{flex:1}
+  .status b{color:var(--ink-dim);font-weight:400}
+
+  .crumb{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink-faint);margin:12px 0 0;letter-spacing:.06em}
+  .crumb a:hover{color:var(--green)}
+  .crumb i{font-style:normal;color:#3f5d43}
+
+  .pagehead{margin-top:8px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .pagehead h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:.14em;color:#e6f7d2;text-shadow:3px 3px 0 #35512c,6px 6px 0 rgba(0,0,0,.5)}
+  .pagehead .en{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--green-deep);padding-bottom:7px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+  .chip{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:3px 7px;border:1px solid var(--line);color:var(--green);background:rgba(90,180,90,.08)}
+  .chip.gold{color:var(--gold);border-color:#5a4a22;background:rgba(240,201,106,.07)}
+  .chip.red{color:var(--red);border-color:#5c2f2a;background:rgba(255,125,110,.07)}
+
+  .grid{display:grid;grid-template-columns:1fr 268px;gap:16px;margin-top:14px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+  .lead{
+    border:1px solid var(--line);border-left:3px solid var(--gold);
+    background:linear-gradient(90deg,rgba(240,201,106,.08),rgba(240,201,106,0) 70%);
+    padding:9px 12px;font-size:11px;line-height:1.7;color:var(--ink-dim);
+  }
+  .lead b{color:var(--gold);font-weight:400}
+
+  h2.sec{
+    display:flex;align-items:center;gap:8px;margin:18px 0 8px;
+    font-size:14px;letter-spacing:.14em;color:#e2f4cf;font-weight:400;
+  }
+  h2.sec::before{content:"";width:5px;height:5px;background:var(--green);box-shadow:0 0 6px var(--green);flex:none}
+  h2.sec::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  h2.sec span{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--ink-faint)}
+
+  p{margin:0 0 8px;font-size:11.5px;line-height:1.8;color:var(--ink-dim)}
+  p b{color:var(--ink);font-weight:400}
+
+  .mush{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mush div{border:1px solid var(--line-soft);background:rgba(0,0,0,.18);padding:8px 10px}
+  .mush .nm{font-size:13px;color:var(--ink);letter-spacing:.1em}
+  .mush .fx{font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-top:4px;letter-spacing:.06em}
+  .mush .good .nm{color:var(--green)}
+  .mush .bad .nm{color:var(--red)}
+  @media (max-width:560px){.mush{grid-template-columns:1fr}}
+
+  .callout{
+    border:2px solid #5a4a22;background:linear-gradient(180deg,#211c0e,#15130a);
+    padding:9px 12px;font-size:11px;line-height:1.75;color:#d9cfa9;margin:8px 0;
+  }
+  .callout b{color:var(--gold);font-weight:400}
+
+  /* 小地图 */
+  .maps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:6px}
+  @media (max-width:560px){.maps{grid-template-columns:repeat(2,1fr)}}
+  .map{border:1px solid var(--line-soft);background:#08120c;position:relative;padding:5px 6px 4px}
+  .map .no{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:3px}
+  .map .no b{color:var(--green);font-weight:400}
+  .map svg{display:block;width:100%;height:38px}
+  .map .note{font-size:9px;color:var(--ink-faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map.hidden{border-color:#5a4a22}
+  .map.hidden .no b{color:var(--gold)}
+
+  /* Boss */
+  .boss{border:1px solid #4a3a20;background:linear-gradient(180deg,#1d1a10,#10130c);padding:10px 12px}
+  .boss .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .boss .nm{font-size:15px;color:var(--gold);letter-spacing:.16em}
+  .boss .lv{font-family:var(--mono);font-size:9px;color:#8d7a4e;letter-spacing:.1em}
+  .hp{height:7px;background:#2a2416;border:1px solid #4a3a20;margin-top:8px;position:relative}
+  .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9663f,#f0a35e)}
+  .boss ul{margin:8px 0 0;padding:0 0 0 14px;font-size:10.5px;color:var(--ink-dim);line-height:1.8}
+
+  /* 表格 */
+  .tbl{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:4px}
+  .tbl th{text-align:left;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.12em;color:var(--ink-faint);border-bottom:1px solid var(--line);padding:5px 6px}
+  .tbl td{border-bottom:1px solid var(--line-soft);padding:6px;color:var(--ink-dim)}
+  .tbl td:first-child{color:var(--ink)}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .g{color:var(--gold)}
+
+  /* 侧栏 */
+  .side{display:flex;flex-direction:column;gap:10px}
+  .panel{border:1px solid var(--line-soft);background:linear-gradient(180deg,#11251a,#0c1a12);padding:10px 11px;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+  .panel h3{margin:0 0 8px;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.2em;color:var(--green-deep)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:10px}
+  .kv dt{color:var(--ink-faint);white-space:nowrap}
+  .kv dd{margin:0;color:var(--ink-dim);text-align:right}
+  .kv dd b{color:var(--ink);font-weight:400}
+  .panel a{display:block;font-size:10.5px;color:var(--ink-dim);padding:5px 0;border-bottom:1px solid var(--line-soft)}
+  .panel a:last-child{border-bottom:0}
+  .panel a:hover{color:var(--green)}
+  .panel a::before{content:"› ";color:var(--green-deep)}
+
+  .footerbar{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:9px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-faint)}
+  .key{display:inline-block;border:1px solid #3d5c42;color:var(--ink-dim);padding:1px 5px;font-size:8px;margin-right:3px}
+  .footerbar .spacer{flex:1}
+  .footerbar a:hover{color:var(--green)}
+  .press{color:var(--green);animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  .controls{display:flex;align-items:center;gap:26px;padding:20px 14px 4px}
+  .dpad{width:82px;height:82px;position:relative;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55))}
+  .dpad i{position:absolute;background:linear-gradient(180deg,#2b3038,#14171c);border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+  .dpad .u{left:28px;top:0;width:26px;height:28px}
+  .dpad .d{left:28px;bottom:0;width:26px;height:28px}
+  .dpad .l{left:0;top:28px;width:28px;height:26px}
+  .dpad .r{right:0;top:28px;width:28px;height:26px}
+  .dpad .c{left:28px;top:28px;width:26px;height:26px;background:#1a1e24}
+  .middle{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+  .pillrow{display:flex;gap:14px}
+  .pill{width:34px;height:9px;border-radius:6px;background:linear-gradient(180deg,#2c313a,#12151a);box-shadow:0 1px 0 rgba(255,255,255,.1) inset}
+  .pilllabel{display:flex;gap:26px;font-family:var(--mono);font-size:7px;letter-spacing:.18em;color:#5f6775;margin-top:-4px}
+  .speaker{display:flex;gap:4px;justify-content:center;margin-top:2px}
+  .speaker i{width:3px;height:3px;border-radius:50%;background:#0c0e12;box-shadow:0 0 0 1px #3a404b}
+  .ab{display:flex;gap:12px;align-items:center;flex:none;transform:rotate(-18deg)}
+  .ab button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 34% 28%,#5a616f,#262b34 60%,#111419);color:#aeb6c4;font-family:var(--mono);font-size:11px;box-shadow:0 4px 0 #0a0c0f,0 1px 0 rgba(255,255,255,.18) inset}
+  .ab button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0c0f,0 1px 0 rgba(255,255,255,.18) inset}
+  .ab .b{margin-top:22px}
+
+  @media (max-width:820px){
+    body{padding:0;display:block;background:#0c1a11}
+    .device{width:100%;border-radius:0;padding:0;background:transparent;box-shadow:none}
+    .device::before,.deck-top,.controls{display:none}
+    .scrollhint{display:none}
+    .bezel{padding:0;border-radius:0;box-shadow:none;background:transparent}
+    .screen{height:auto;min-height:100vh;border-radius:0}
+    .screen-scroll{height:auto;overflow:visible;padding:20px 18px 30px}
+    .maps{grid-template-columns:repeat(2,1fr)}
+    .pagehead h1{font-size:25px}
+  }
+  @media (max-width:560px){
+    .status{flex-wrap:nowrap}
+    .status .en-long{display:none}
+    .status span{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="device">
+  <div class="deck-top">
+    <span class="led"></span>
+    <span>SOUL ADVANCE</span>
+    <span class="spacer"></span>
+    <span class="model">WALKTHROUGH MODE</span>
+  </div>
+
+  <div class="bezel">
+    <div class="screen">
+      <div class="screen-scroll">
+
+        <div class="status">
+          <span class="blip"></span>
+          <b>AREA 04<span class="en-long"> · FOREST OF DIFFERENT DIMENSION</span></b>
+          <span class="spacer"></span>
+          <span>10F</span>
+          <span>BOSS x1</span>
+        </div>
+
+        <div class="crumb">
+          <a href="gba-home.html">资料库</a><i>/</i><span>攻略</span><i>/</i><span style="color:var(--green)">Aera 4</span>
+        </div>
+
+        <div class="pagehead">
+          <h1>异次元森林</h1>
+          <div class="en">FOREST OF DIFFERENT DIMENSION</div>
+        </div>
+        <div class="tags">
+          <span class="chip">10 层</span>
+          <span class="chip gold">隐藏宝箱</span>
+          <span class="chip red">BOSS · 米夏艾拉</span>
+          <span class="chip">推荐 Lv.18+</span>
+        </div>
+
+        <div class="grid">
+          <div>
+
+            <div class="lead">
+              <b>进图前必看：</b>本关是全游戏唯一有「隐藏宝箱」的区域；从第 4 层起所有宝箱都藏在墙边与树丛里，贴墙走、多砍树。
+            </div>
+
+            <h2 class="sec">蘑菇别乱吃 <span>MUSHROOM</span></h2>
+            <div class="mush">
+              <div class="good">
+                <div class="nm">きのこ</div>
+                <div class="fx">平假名 · 回复 50 HP</div>
+              </div>
+              <div class="bad">
+                <div class="nm">キノコ</div>
+                <div class="fx">片假名 · 毒菇，持续掉血</div>
+              </div>
+            </div>
+            <p style="margin-top:7px">两种蘑菇贴图几乎一样，<b>认字吃</b>。中毒后找存档点或提前备好解毒草。</p>
+
+            <h2 class="sec">隐藏宝箱 <span>HIDDEN CHEST</span></h2>
+            <div class="callout">
+              <b>第 4 层起</b>，普通宝箱全部转为隐藏：贴墙、钻树丛、砍开挡路的藤蔓。稀有物品出现率高于普通箱，值得反复扫图。
+            </div>
+
+            <h2 class="sec">逐层地图 <span>FLOOR 01 — 10</span></h2>
+            <div class="maps">
+              <div class="map">
+                <div class="no"><span>F1</span><b>入口</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 32 H26 V18 H50 V32 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="4" y="4" width="14" height="10" fill="#1d3a25" stroke="#35603c"/><rect x="61" y="4" width="14" height="10" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">全灭开门</div>
+              </div>
+              <div class="map">
+                <div class="no"><span>F2</span><b>蘑菇</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 8 V24 H30 V10 H54 V30 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><circle cx="20" cy="30" r="3" fill="#7fbf6a"/><circle cx="43" cy="6" r="3" fill="#e07a6a"/><rect x="60" y="6" width="12" height="8" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">蘑菇区</div>
+              </div>
+              <div class="map">
+                <div class="no"><span>F3</span><b>射手</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 30 H22 V14 H40 V30 H58 V12 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="30" y="4" width="10" height="16" fill="#1d3a25" stroke="#35603c"/><rect x="66" y="24" width="8" height="8" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">树后射手</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F4</span><b>隐藏</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 6 V26 H26 V10 H48 V28 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="8" y="28" width="6" height="6" fill="#f0c96a"/><rect x="60" y="6" width="14" height="8" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">开始全隐藏</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F5</span><b>岔路</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 18 H28 V6 H50 V18 H70 V32" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="2" y="28" width="8" height="7" fill="#f0c96a"/><rect x="36" y="24" width="12" height="9" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">缠绕敌人</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F6</span><b>窄道</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 32 H30 V20 H50 V8 H74" fill="none" stroke="#4d8f4f" stroke-width="3"/><rect x="20" y="2" width="6" height="14" fill="#1d3a25" stroke="#35603c"/><rect x="40" y="22" width="6" height="14" fill="#1d3a25" stroke="#35603c"/><rect x="58" y="18" width="6" height="6" fill="#f0c96a"/></svg>
+                <div class="note">前后夹击</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F7</span><b>全灭</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 10 H24 V26 H44 V10 H62 V26 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="30" y="30" width="7" height="6" fill="#f0c96a"/><rect x="66" y="4" width="10" height="8" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">补等级</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F8</span><b>双箱</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 30 H26 V12 H46 V30 H66 V8 H74" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="6" y="4" width="6" height="6" fill="#f0c96a"/><rect x="54" y="32" width="6" height="6" fill="#f0c96a"/><rect x="30" y="30" width="12" height="7" fill="#1d3a25" stroke="#35603c"/></svg>
+                <div class="note">两个隐藏箱</div>
+              </div>
+              <div class="map hidden">
+                <div class="no"><span>F9</span><b>长道</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 6 H70 V32 H16" fill="none" stroke="#4d8f4f" stroke-width="4"/><rect x="24" y="12" width="10" height="6" fill="#1d3a25" stroke="#35603c"/><rect x="48" y="20" width="10" height="6" fill="#1d3a25" stroke="#35603c"/><rect x="62" y="12" width="6" height="6" fill="#f0c96a"/></svg>
+                <div class="note">远程压制</div>
+              </div>
+              <div class="map">
+                <div class="no"><span>F10</span><b>BOSS</b></div>
+                <svg viewBox="0 0 80 38" aria-hidden="true"><path d="M6 32 H30 V20 H52 V32 H74" fill="none" stroke="#b07a3f" stroke-width="4"/><rect x="30" y="4" width="22" height="12" fill="#2a1f12" stroke="#8a5a2a"/><rect x="36" y="8" width="4" height="4" fill="#f0c96a"/></svg>
+                <div class="note">存档点</div>
+              </div>
+            </div>
+
+            <h2 class="sec">Boss · 米夏艾拉 <span>PHASE 01</span></h2>
+            <div class="boss">
+              <div class="row">
+                <span class="nm">米夏艾拉</span>
+                <span class="lv">FOREST GUARDIAN / Lv.22</span>
+              </div>
+              <div class="hp"><i></i></div>
+              <ul>
+                <li>范围毒雾：地面出现绿色孢子圈，先离开再输出。</li>
+                <li>召唤藤蔓：优先清掉缠住脚踝的藤蔓，否则无法闪避。</li>
+                <li>半血后进入二阶段，毒雾频率提高，保留一次回复。</li>
+              </ul>
+            </div>
+
+            <h2 class="sec">宝箱池 <span>LOOT / AERA 4</span></h2>
+            <table class="tbl">
+              <thead><tr><th>物品</th><th>类型</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td>精灵之弓</td><td>武器</td><td class="g">稀有 · 隐藏箱</td></tr>
+                <tr><td>皮帽 / 皮甲</td><td>防具</td><td>普通池</td></tr>
+                <tr><td>治愈药</td><td>消耗</td><td>可堆叠</td></tr>
+                <tr><td>铁矿石</td><td>素材</td><td>强化用</td></tr>
+                <tr><td>魂</td><td>素材</td><td>隐藏箱概率更高</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:6px;font-size:9.5px;color:var(--ink-faint)">＊ 示意数据，完整权重见「宝箱掉落表」。</p>
+
+          </div>
+
+          <aside class="side">
+            <div class="panel">
+              <h3>AREA DATA</h3>
+              <dl class="kv">
+                <dt>区域</dt><dd><b>Aera 4</b></dd>
+                <dt>层数</dt><dd>10</dd>
+                <dt>推荐等级</dt><dd>Lv.18+</dd>
+                <dt>敌人</dt><dd>兽人 / 藤蔓</dd>
+                <dt>独占怪</dt><dd class="g">F8 · 稀有</dd>
+                <dt>存档点</dt><dd>F1 / F10</dd>
+              </dl>
+            </div>
+            <div class="panel">
+              <h3>本页涉及改版</h3>
+              <dl class="kv">
+                <dt>词条</dt><dd><b>心之 / 精神之</b></dd>
+                <dt>效果</dt><dd>受伤抗性</dd>
+                <dt>强化</dt><dd>上限 +7</dd>
+                <dt>版本</dt><dd>v86</dd>
+              </dl>
+            </div>
+            <div class="panel">
+              <h3>RELATED</h3>
+              <a href="#">宝箱掉落表 · Aera 4</a>
+              <a href="#">伤害公式与加点</a>
+              <a href="#">v86 洗词条说明</a>
+              <a href="gba-home.html">返回检索首页</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="footerbar">
+          <a href="gba-detail.html">◀ 上一区域</a>
+          <a href="gba-detail.html">下一区域 ▶</a>
+          <span class="spacer"></span>
+          <span><span class="key">B</span>返回菜单</span>
+          <span class="press">SCROLL ▼</span>
+        </div>
+
+      </div>
+      <div class="scrollhint"><i>▼</i> SCROLL</div>
+      <div class="scan"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="dpad" aria-hidden="true"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><i class="c"></i></div>
+    <div class="middle" aria-hidden="true">
+      <div class="pillrow"><span class="pill"></span><span class="pill"></span></div>
+      <div class="pilllabel"><span>SELECT</span><span>START</span></div>
+      <div class="speaker"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="ab" aria-hidden="true"><button type="button">B</button><button type="button" class="b">A</button></div>
+  </div>
+</div>
+
+</body>
+</html>
