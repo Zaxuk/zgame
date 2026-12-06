@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "rom_file": "光明之魂 .gba",
+    "rom_size": 8388608,
+    "game_code": "AGB-AHUJ",
+    "title": "SHINING SOUL",
+    "maker_code": "8P",
+    "header_checksum_ok": true,
+    "analysis_date": "2026-11-15",
+    "analysis_method": "静态分析（capstone Thumb 反汇编、字面量池解析、BL 调用图、字节/字模式扫描、GBA BIOS 压缩流解压）。无模拟器、无动态调试。ROM 与存档均未被修改。",
+    "confidence_legend": {
+      "verified": "反汇编交叉验证，且与已知存档布局吻合",
+      "inferred": "数据已读出，但语义未证明",
+      "unverified": "仅为假设",
+      "not_located": "已搜索但未找到"
+    },
+    "file_naming_note": "本轮仍未取得物品表/掉落表，按约定使用通用命名「ROM已知数据 / ROM逆向说明」，不叫「掉落表」，避免误导。",
+    "overall_status": "PARTIAL。已确证：存档结构、校验、EXP 表与升级/经验公式、9 个分区代码模块、压缩格式审计结论。未取得：物品表、掉落/宝箱生成代码、任何分区或分敌人掉落概率。"
+  },
+
+  "compression_audit": {
+    "conclusion": "「ROM 里有大量 BIOS 解压调用」这一前提不成立。任务给出的 SWI 计数（0x11=44、0x12=85、0x13=23、0x14=57）是把 ROM 数据区里的普通字节对误当成指令统计出来的。",
+    "evidence": {
+      "swi_0x11_total_44_in_code_1_in_data_43": true,
+      "swi_0x12_total_85_in_code_0_in_data_85": true,
+      "swi_0x13_total_23_in_code_3_in_data_20": true,
+      "swi_0x14_total_57_in_code_2_in_data_55": true,
+      "spot_checks": [
+        "0x080246B9 处的 14 DF 实际是 `asrs r0,r0,#0x10`(1410) 的尾字节 + `cmp r0,#0xDF`(28DF) 的首字节",
+        "0x08056E84 处的 15 DF 位于非 Thumb 对齐的数据中，前后反汇编为 ldmdb/cdp2 乱码"
+      ]
+    },
+    "real_decompression_usage": {
+      "only_lz77_is_wrapped": true,
+      "bios_thunk_table": "0x080503B8..0x080503DC 每个 swi 后接 bx lr；其中 0x080503C8 = `swi 0x11`(LZ77)",
+      "thunk_caller_count": 1,
+      "thunk_caller": "0x08000AD6",
+      "generic_lz77_loader": "0x08000AB4",
+      "loader_logic": "arg0 = 描述符指针；size = [arg0] >> 8（即首字节=类型、后3字节=长度）；malloc(size 上取整到4)；再以 arg0 为源调用 LZ77 解压；返回新缓冲区",
+      "loader_callers": 45,
+      "loader_caller_addresses": ["0x0800202C","0x08002112","0x08002330","0x08004C6E","0x08004D34","0x0800501C","0x08005EC4","0x080062EC","0x08006396","0x08023B70","0x0802562E","0x08040698","0x080406B4","0x08040756","0x08040788","0x0804079A","0x080407B8","0x080407CA","0x08045B40","0x08045B5A","0x08045BD4","0x08047182","0x080478CA","0x0804801A","0x080487CA","0x080487EC","0x08048E06","0x08048E28","0x08049586","0x080495A8","0x080495C6","0x08049E86","0x08049EA6","0x0804A50A","0x0804A52C","0x0804A54A","0x0804ACD6","0x0804ACF8","0x0804B4F0","0x0804B512","0x0804B53C","0x0804B55E","0x0804B57C","0x0804B596","0x0804D6AE"],
+      "sources_are_not_literals": true,
+      "source_addressing": "调用点不直接用字面量指向压缩块，而是先经 SSDT 资源解析器 0x08002A04 求指针（例如 0x0800200C: r5 = resolve(0); 然后以 r5+4 作为压缩块交给 loader）"
+    },
+    "ssdt_archive": {
+      "magic_address": "0x080FA4E8",
+      "header": ["'SSDT'", "version = 1", "0x00000050", "0x000166F4"],
+      "type_count": 24,
+      "jump_table_1": "0x08002A28（24 项，按 arg>>16 选段）",
+      "jump_table_2": "0x08002ABC（24 项，按段内子索引选条目）",
+      "section_offsets_at_0x080FA4F8": ["0x0010AC00", "0x003033E0", "0x00366444", "0x00368C38", "0x0036C7BC", "0x0036DDC0", "0x0036EE44", "0x0039F0FC", "0x003A5558", "0x003A71F4", "0x003A87C4", "0x003A9080", "0x003A9A08", "0x003AA15C", "0x003AEFC4", "0x003D7058"],
+      "type0_section_base": "0x080FA538（= 0x080FA4E8 + u32@0x080FA4F0(0x50)）",
+      "observed_section_content": "抽查的段体均为图块/图形数据；0x080FA538 起的表是递增的相对偏移数组，不是压缩流",
+      "conclusion": "SSDT 更像图形资源索引，未发现承载物品/掉落数据的证据"
+    },
+    "decompressors_implemented": {
+      "lz77_0x10": "已实现，与自写 LZ77 编码器往返测试通过（500B 随机数据，压缩 262B，解压完全一致）",
+      "rle_0x30": "已实现，与自写 RLE 编码器往返测试通过（500B → 455B）",
+      "huffman_0x24_0x28": "已实现（含树遍历），用合成 3 节点 8-bit 树测试通过（输出 ABABABAB）",
+      "header_format": "u32 LE = 类型(1字节，位于最低字节) | 未压缩长度(3字节)。注意：类型在**首字节**，长度在后续 3 字节；最初按 type 在高字节解析导致全部漏检，已修正",
+      "caveat": "这三种解压器在 ROM 中未找到可验证的真实压缩块，因此除了上述自测外没有真实数据校验"
+    },
+    "compressed_block_scan_result": {
+      "lz77_candidates_whole_rom": 34,
+      "note": "全部为 32~306 字节的小块，且大多位于非对齐地址、前后不具备资源目录特征（前置 u32 的高 16 位应为 0..0x17 的资源类型），判定为数据噪声",
+      "conclusion": "ROM 内基本不存在大块 LZ77 压缩数据；RLE/Huffman 更是完全没有真实使用痕迹"
+    }
+  },
+
+  "fingerprint_searches": {
+    "note": "按任务给出的数值指纹做了 u8 与 u16 两种排布的完整/部分序列搜索（含 4 元素前缀）",
+    "results": [
+      {"pattern": "灵魂蓄力 60,65,70,75,80,85,90,99,50", "u8": 0, "u16": 0, "partial_4": 0, "verdict": "ROM 中不存在"},
+      {"pattern": "剑攻击 7,11,15,19,23,27,31,35,39", "u8": 2, "u16": 0, "verdict": "命中 0x080E3841 / 0x080E39AD，但经核实是**正弦/三角波形表**（数值先升到 0x7A 再降回），属巧合"},
+      {"pattern": "剑买价 120,210,340,430,570,670,720,850,930", "u8": "n/a(>255)", "u16": 0, "partial_3": 0, "verdict": "ROM 中不存在"},
+      {"pattern": "掉率权重 85,70,54,40,5,1,1", "u8": 0, "u16": 0, "partial_4": 0, "verdict": "ROM 中不存在"},
+      {"pattern": "掉率累加 85,155,209,249,254,255,256", "u8": 0, "u16": 0, "verdict": "ROM 中不存在"}
+    ],
+    "implication": "这些数值很可能是攻略整理者根据多项计算折算出来的「等效概率」，并非 ROM 里的原始表项；因此不能作为定位线索。"
+  },
+
+  "verified_findings": {
+    "save_system": {
+      "confidence": "verified",
+      "save_blob_size": 620,
+      "checksum_offset_in_blob": "0x26C",
+      "checksum_algorithm": "checksum = (~(sum of bytes 0x00..0x26B)) & 0xFF",
+      "checksum_code": "0x0802E24C..0x0802E266",
+      "load_code": "0x0802E2AC",
+      "iram_staging_address": "0x03003D10",
+      "save_slot_count": 8,
+      "flash_slot_size": 4096,
+      "note": "0x03003D10 只是存档暂存区；实战角色在堆上，指针位于 (0x03004570 + 玩家*0xD4) + 0xCC"
+    },
+    "character_struct": {
+      "confidence": "verified",
+      "fields": {
+        "0x10": "u16 职业/角色 id（class = v >> 2）",
+        "0x24": "u32 累计 EXP",
+        "0x28": "等级（上限 0x62 = 98）",
+        "0x2C": "u16 属性点（升级 +4）",
+        "0x30": "u16 技能点（升级 +1）",
+        "0x34": "8×u16 技能等级，stride 4（沿用已知信息）",
+        "0x4E": "u16 最大 HP",
+        "0x50": "u16 最大 MP",
+        "0x54..0x5A": "4×u16 装备槽",
+        "0x78": "u16 当前 HP",
+        "0x7A": "u16 当前 MP",
+        "0xDC": "60 槽 × 4 字节数组（索引夹到 0x3B）；语义未证实",
+        "0x1CC/0x1FC/0x22C": "3 块 0x30 字节结构，正好填满到 0x25C"
+      }
+    },
+    "exp_system": {
+      "confidence": "verified",
+      "add_exp_function": "0x08016AEC",
+      "exp_table_address": "0x080F9DFC",
+      "exp_table_entries": 98,
+      "exp_table": [300, 750, 1350, 2100, 3000, 4050, 5250, 6600, 8100, 9750, 11550, 13500, 15600, 17850, 20250, 22800, 25500, 28350, 31350, 34500, 37800, 41250, 44850, 48600, 52500, 56550, 60750, 65100, 69600, 74250, 79050, 84000, 89100, 94350, 99750, 105300, 111000, 116850, 122850, 129150, 135750, 142650, 149850, 157350, 165150, 173250, 181650, 190350, 199350, 208650, 218250, 228150, 238350, 248850, 259650, 270750, 282150, 293850, 305850, 318150, 330750, 343650, 356850, 370350, 384150, 398250, 412650, 427350, 442350, 457650, 473250, 489150, 505350, 521850, 538650, 555750, 573150, 590850, 608850, 627450, 646650, 666450, 686850, 707850, 729450, 751650, 774450, 797850, 821850, 847050, 874650, 907050, 949050, 1010250, 1109850, 1286250, 1616250, 2253450],
+      "exp_reward_function": "0x08016A7C",
+      "enemy_struct_offsets": {
+        "+0x18": "u16 敌人等级",
+        "+0x1A": "u16 敌人经验"
+      }
+    },
+    "per_area_code_modules": {
+      "confidence": "verified",
+      "note": "全 ROM 恰好 9 份「敌人死亡 → 算经验 → 加经验」副本，对应区域 1-8 + EX",
+      "modules": [
+        {"area": 1, "exp_calc_call": "0x0800DF5E", "exp_add_call": "0x0800DF74"},
+        {"area": 2, "exp_calc_call": "0x0802F7B0", "exp_add_call": "0x0802F7C2"},
+        {"area": 3, "exp_calc_call": "0x080316AC", "exp_add_call": "0x080316C2"},
+        {"area": 4, "exp_calc_call": "0x08033E12", "exp_add_call": "0x08033E24"},
+        {"area": 5, "exp_calc_call": "0x08035388", "exp_add_call": "0x0803539A"},
+        {"area": 6, "exp_calc_call": "0x08036A72", "exp_add_call": "0x08036A84"},
+        {"area": 7, "exp_calc_call": "0x080389F4", "exp_add_call": "0x08038A06"},
+        {"area": 8, "exp_calc_call": "0x0803A0BA", "exp_add_call": "0x0803A0CC"},
+        {"area": "EX", "exp_calc_call": "0x0803D1EE", "exp_add_call": "0x0803D200"}
+      ]
+    }
+  },
+
+  "item_system": {
+    "status": "not_located",
+    "searched_and_failed": [
+      "顺序 ID 表（stride 2..48，全 ROM）——只命中字符→图块映射表",
+      "200+ 条目的名称索引/价格单调字段",
+      "指向物品名字符串的指针表（ROM 内不存在 >=40 个连续 ROM 指针的表）",
+      "代码字面量池引用的 98 个数据指针——全部可归类为 UI/配置/图形",
+      "LZ77/RLE/Huffman 压缩块（共 34 个候选，全部为噪声）"
+    ],
+    "blockers": [
+      "中文汉化版使用自定义字库编码，无法还原物品名，因此无法用「名字交叉引用」反查物品表",
+      "装备/背包访问器 0x08013804(取) / 0x0801383C(写) / 0x0801385C(整块复制) 没有任何直接 BL 调用者，ROM 中也搜不到其地址字面量（奇/偶地址都试过）→ 通过未解析的间接分派到达",
+      "压缩假设已被本轮排除"
+    ],
+    "item_ids": {
+      "status": "unverified",
+      "note": "仅在 UI 描述符与 0x080FA45A 的 u16 数组里见到连续数值 0x01..0x52 / 0xB1..0xEE，但同类连续数值最终被证实为图块索引，故不可信"
+    }
+  },
+
+  "drop_tables": {
+    "status": "not_located",
+    "drop_or_chest_routine": {
+      "status": "not_located",
+      "tried": [
+        "任务给出的 SWI 解压假设（已证伪）",
+        "85/70/54/40/5/1/1 及累加形式（u8/u16/部分序列）——零命中",
+        "常见 LCG 乘数——零命中",
+        "22 处 SWI 0x06 中唯一真实者属于 BIOS thunk 表",
+        "全代码区 BL 调用图前 40 名——无 RNG 形态",
+        "cmp rX,#0x20 聚簇——无"
+      ]
+    },
+    "areas": [
+      {"area": 1, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 2, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 3, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 4, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 5, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 6, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 7, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": 8, "boss_chest": [], "normal_chest": [], "enemy_drops": []},
+      {"area": "EX", "boss_chest": [], "normal_chest": [], "enemy_drops": []}
+    ],
+    "boss_vs_normal_pool": "undetermined",
+    "per_enemy_fixed_drops": "not_located"
+  },
+
+  "recommended_next_steps": [
+    "解汉化字库：候选编码区 0x081DC800-0x081E8C00；做出 code→glyph 映射后即可读物品名并交叉引用物品表",
+    "用 mGBA 内存监视角色 +0xDC 数组与 +0x54 装备槽，开一次已知宝箱，直接拿到「发放物品」函数地址",
+    "对 enemy+0x18/+0x1A 下读断点，定位敌人定义表基址与 stride，再检查结构体尾部是否有掉落字段",
+    "若确认物品发放函数，对其下断点即可反推掉落池：池地址会作为参数或全局指针出现"
+  ]
+}
