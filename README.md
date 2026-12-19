@@ -1,5 +1,7 @@
 # zgame — ZGame 攻略站
 
+**在线访问：<https://zaxuk.github.io/zgame/>**
+
 ZGame 攻略站源码：按游戏分类、支持全文检索的通用游戏攻略站，通过 GitHub Pages 发布。
 
 ## 收录内容
