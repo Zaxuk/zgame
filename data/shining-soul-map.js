@@ -1,6 +1,7 @@
 window.GAME_DATA = window.GAME_DATA || {};
 window.GAME_DATA['shining-soul'] = window.GAME_DATA['shining-soul'] || {};
 window.GAME_DATA['shining-soul'].mapGuide = {
+  "mapBase": "assets/img/shining-soul/",
   "meta": {
     "title": "光明之魂1 · 全区域地图攻略",
     "subtitle": "GBA《Shining Soul》区域地图、流程、敌人、Boss、宝箱与隐藏要素",

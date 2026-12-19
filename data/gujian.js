@@ -7,7 +7,7 @@ window.GAME_DATA["gujian"] = {
   platform: "PC",
   release: "2010-07-10",
   status: "工具集",
-  cover: "assets/cover-gujian.jpg",
+  cover: "assets/img/covers/cover-gujian.jpg",
   coverCredit: "封面素材：游戏地图攻略集",
   summary:
     "《古剑奇谭》PC 版工具与资料条目：收录存档收集查看器、地图攻略集（程序版）与工具书 v4.6 Win11 兼容版的下载及使用指南。",
@@ -24,7 +24,7 @@ window.GAME_DATA["gujian"] = {
       slug: "guide",
       type: "攻略",
       title: "古剑奇谭工具使用指南",
-      cover: "assets/cover-gujian.jpg",
+      cover: "assets/img/covers/cover-gujian.jpg",
       subtitle: "存档解析器 · 地图攻略集 · 工具书",
       updated: "2026-12-19",
       tags: ["工具", "存档", "地图", "宝箱", "下载"],
@@ -63,7 +63,7 @@ window.GAME_DATA["gujian"] = {
 <h3 class="sub">主要功能</h3>
 <p class="muted">以下截图均来自工具实际运行界面（演示存档）。</p>
 <figure class="doc-figure">
-  <img src="assets/gujian/shot-overview.jpg" alt="古剑存档查看器总览页截图" loading="lazy">
+  <img src="assets/img/gujian/shot-overview.jpg" alt="古剑存档查看器总览页截图" loading="lazy">
   <figcaption><b>总览页</b>：顶部展示当前主线与进度条，下方六张卡片汇总支线、宝箱、灵兽宝箱、词条（广记）、书信与侠义榜进度；点击卡片可直接跳转到对应页签。</figcaption>
 </figure>
 <ul class="note">
@@ -71,7 +71,7 @@ window.GAME_DATA["gujian"] = {
   <li><b>自动刷新</b>：窗口重新获得焦点时会检查当前存档是否更新，有变化时重新读取并保留当前选中项、展开状态与滚动位置。</li>
 </ul>
 <figure class="doc-figure">
-  <img src="assets/gujian/shot-chests.jpg" alt="古剑存档查看器宝箱进度页截图" loading="lazy">
+  <img src="assets/img/gujian/shot-chests.jpg" alt="古剑存档查看器宝箱进度页截图" loading="lazy">
   <figcaption><b>宝箱进度页</b>：按“大区域 → 场景 → 宝箱”展示普通宝箱与灵兽宝箱，可切换类别、范围与状态，并按关键词搜索；顶部显示已开启 / 已到达数量与全游戏总数。</figcaption>
 </figure>
 <ul class="note">
@@ -79,16 +79,16 @@ window.GAME_DATA["gujian"] = {
   <li><b>看地图</b>：选中具体宝箱后双击、按 <b>Return</b> 或点击「查看宝箱位置」，即可打开攻略地图并标出位置；分组行双击则展开 / 收起。</li>
 </ul>
 <figure class="doc-figure">
-  <img src="assets/gujian/shot-chest-map.jpg" alt="宝箱地图位置窗口截图" loading="lazy">
+  <img src="assets/img/gujian/shot-chest-map.jpg" alt="宝箱地图位置窗口截图" loading="lazy">
   <figcaption><b>宝箱地图定位</b>：在攻略集“宝箱模式”地图上保留原地图图标与文字，并用红圈标出当前宝箱位置；支持局部放大 / 查看全图、左键拖动、滚轮浏览、Ctrl+滚轮缩放与“＋ / －”按钮缩放。</figcaption>
 </figure>
 <div class="doc-figure-row">
   <figure class="doc-figure">
-    <img src="assets/gujian/shot-notes.jpg" alt="词条（广记）页截图" loading="lazy">
+    <img src="assets/img/gujian/shot-notes.jpg" alt="词条（广记）页截图" loading="lazy">
     <figcaption><b>词条（广记）页</b>：支持按大区域或广记分类分组，按未解锁 / 已解锁筛选，并展示获取时间段与多种获取方式。</figcaption>
   </figure>
   <figure class="doc-figure">
-    <img src="assets/gujian/shot-note-map.jpg" alt="词条地图位置窗口截图" loading="lazy">
+    <img src="assets/img/gujian/shot-note-map.jpg" alt="词条地图位置窗口截图" loading="lazy">
     <figcaption><b>词条地图位置</b>：选中词条或获取方式后打开“词条模式”地图，红圈对应红色引线的 NPC 位置；多个获取方式可一键切换。</figcaption>
   </figure>
 </div>

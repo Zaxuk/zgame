@@ -911,6 +911,7 @@
   function floorCard(a, f, opts) {
     opts = opts || {};
     var mg = opts.mg || {};
+    var mapBase = mg.mapBase || "";
     var notes = (a.key === "a4" && mg.forestNotes) ? mg.forestNotes[String(f.floor)] : null;
     var hasMap = a.mapCount && a.key !== "ex";
     var pins = "";
@@ -931,7 +932,7 @@
       exit = '<div class="exitline"><b>出口条件</b><span class="normal-only">普通：' + esc(f.exitNormal) + '</span><span class="adv-only">进阶：' + esc(f.exitAdvance) + '</span></div>';
     }
     var mapHtml = hasMap
-      ? '<div class="mapbox"><img loading="lazy" src="assets/maps/' + a.key + '-f' + f.floor + '.jpg" alt="' + escAttr(a.zh + " 第 " + f.floor + " 层地图") + '">' + pins + '</div>'
+      ? '<div class="mapbox"><img loading="lazy" src="' + escAttr(mapBase + a.key + '-f' + f.floor + '.jpg') + '" alt="' + escAttr(a.zh + " 第 " + f.floor + " 层地图") + '">' + pins + '</div>'
       : '<div class="floor-empty">EX 谜之地下城无逐层地图资料，以下为楼层 / 敌人 / 宝箱数据。</div>';
     var noteHtml = notes && (notes.pos || notes.note)
       ? '<p class="floor-note">' + esc([notes.pos, notes.note].filter(Boolean).join("；")) + '</p>'

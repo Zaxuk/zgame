@@ -7,7 +7,8 @@ ZGame 攻略站的公开源码仓库，通过 GitHub Pages 发布。游戏改版
 ```
 zgame/
 ├── index.html / game.html / doc.html   # 站点入口
-├── assets/                             # 站点样式、脚本、图片
+├── assets/                             # app.js / style.css
+│   └── img/{covers,shining-soul,gujian} # 站点图片素材（按游戏 slug 命名空间）
 ├── data/                               # 站点数据（site.js + 各游戏数据）
 ├── _config.yml                         # GitHub Pages 排除配置
 └── AGENTS.md / README.md
