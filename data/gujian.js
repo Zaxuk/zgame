@@ -53,7 +53,7 @@ window.GAME_DATA["gujian"] = {
 </table>
 <p><b>快速上手：</b>先用<strong>古剑存档查看器</strong>确认还差哪些收集要素；需要对照宝箱或词条的具体位置时，用<strong>地图攻略集</strong>按区域查看；查阅游戏资料与攻略文字时打开<strong>工具书</strong>。</p>
 <p class="muted">三款工具均为 Windows 离线工具，不依赖游戏运行，也无需安装 Python；完整下载与校验信息见文末「<a href="#downloads">下载与版本信息</a>」。</p>
-<p class="muted">作者：Zaxuk · 原始发布页为 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">GitHub Release</a>。工具界面与文件属性中已注明作者；仅供个人学习与游戏资料整理使用，未经许可请勿二次分发或转载，分享请附原始发布页链接。</p>`
+<p class="muted">古剑存档查看器作者：Zaxuk · 原始发布页为 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">GitHub Release</a>（界面与文件属性中已注明作者）；本页内容仅供个人学习与游戏资料整理使用，请勿用于商业用途或未经许可的二次分发。地图攻略集与工具书的来源及免责声明见文末「<a href="#disclaimer">资源来源与免责声明</a>」。</p>`
         },
         {
           id: "save-viewer",
@@ -143,6 +143,7 @@ window.GAME_DATA["gujian"] = {
   <li><b>保留目录结构</b>：<code>map/</code>、<code>pic/</code> 与各 <code>.swf</code> 文件需要和程序放在一起，单独复制 exe 无法运行。</li>
   <li><b>配合查看器</b>：存档查看器的宝箱地图与词条地图数据来自攻略集标注内容；查看器可以快速定位“差哪一个”，地图攻略集用于进一步查看完整地图。</li>
   <li><b>系统提示</b>：如 Windows 弹出兼容性或安全提示，请确认文件来源后允许运行。</li>
+  <li><b>资源来源</b>：本程序来源于网络网友分享，原作者不可考；版权归原作者所有，详见文末「<a href="#disclaimer">资源来源与免责声明</a>」。</li>
 </ul>`
         },
         {
@@ -166,6 +167,7 @@ window.GAME_DATA["gujian"] = {
 <ul class="note">
   <li><b>系统要求</b>：面向 Windows 11 环境，建议使用 Win11 兼容版而非旧版工具书。</li>
   <li><b>安全提示</b>：如果 SmartScreen 提示“未知发布者”，请确认文件来自本页 Release 链接后再选择继续运行。</li>
+  <li><b>资源来源</b>：工具书来源于网络网友分享，原作者不可考；版权归原作者所有，详见文末「<a href="#disclaimer">资源来源与免责声明</a>」。</li>
 </ul>`
         },
         {
@@ -190,6 +192,19 @@ window.GAME_DATA["gujian"] = {
   <li><b>工具书 SHA256</b>：<code>ecaed0fb49c87c1a7a85bc0f46e7ce221824564dcd6285d1b007b74962086921</code></li>
   <li><b>地图攻略集 SHA256</b>：<code>1ffcc84d235bbd0cb7fcfc49de6d469385b99a17bb5bb4baba71f1635889fcd0</code></li>
 </ul>`
+        },
+        {
+          id: "disclaimer",
+          title: "资源来源与免责声明",
+          en: "DISCLAIMER",
+          html: `
+<p>本文涉及的《古剑奇谭》<strong>地图攻略集（程序版）</strong>与<strong>工具书 v4.6 Win11 兼容版</strong>均来源于网络网友的分享，原作者与最初发布者信息已无法查证。</p>
+<ul class="note">
+  <li>相关资源的著作权及其他权利归原作者或相应权利人所有；本页仅作资料整理与个人学习、交流展示之用。</li>
+  <li>如原作者或权利人介意本页收录、转载相关内容，请通过 <a href="https://github.com/Zaxuk/zgame/issues" target="_blank" rel="noopener">GitHub Issues</a> 或 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">发布页</a> 联系删除，核实后会尽快移除。</li>
+  <li>请勿将上述资源用于商业用途或未经许可的二次分发。</li>
+</ul>
+<p class="muted">古剑存档查看器由 Zaxuk 维护，与上述网络来源资源的原作者无关。</p>`
         },
         {
           id: "faq",

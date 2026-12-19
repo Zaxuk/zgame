@@ -13,6 +13,8 @@ ZGame 攻略站源码：按游戏分类、支持全文检索的通用游戏攻�
 | | 古剑地图攻略集（程序版） | [gujian-map-guide-v1.0.zip](https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-map-guide-v1.0.zip)（约 135 MB） |
 | | 古剑工具书 v4.6（Win11 兼容版） | [gujian-toolbook-v4.6-win11.exe](https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-toolbook-v4.6-win11.exe)（约 53 MB） |
 
+> 免责声明：古剑地图攻略集与工具书来源于网络网友分享，原作者不可考，版权归原作者或其他权利人所有；如权利人认为不宜收录，请联系删除。
+
 ## 目录结构
 
 ```

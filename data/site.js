@@ -44,7 +44,7 @@ window.SITE = {
     {
       date: "2026-12-20",
       game: "gujian",
-      text: "古剑奇谭工具使用指南更新：补充作者与使用声明、快速上手与 SHA256 校验方法",
+      text: "古剑奇谭工具使用指南更新：补充作者与资源声明、界面截图、快速上手与 SHA256 校验方法",
       url: "doc.html?game=gujian&doc=guide"
     },
     {
