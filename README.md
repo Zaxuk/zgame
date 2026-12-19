@@ -4,11 +4,6 @@
 
 ZGame 攻略站源码：按游戏分类、支持全文检索的通用游戏攻略站，通过 GitHub Pages 发布。
 
-## 收录内容
-
-- **光明之魂**（GBA）— 汉化版改版说明、全区域地图攻略与宝箱掉落表
-- **古剑奇谭**（PC）— 存档收集查看器、地图攻略集与工具书的使用指南
-
 ## 下载（GitHub Releases）
 
 | Release | 内容 | 文件 |
@@ -36,13 +31,6 @@ zgame/
 └── AGENTS.md / README.md
 ```
 
-## 页面与扩展
-
-- 首页展示游戏列表与更新记录；游戏页展示条目说明、资料列表与更新记录；资料页按资料类型渲染结构化攻略，并支持全站检索。
-- 页面骨架是通用的，只依赖通用字段，不绑定具体游戏的区域、楼层、宝箱等结构；专属内容只出现在资料数据中。
-- 新增游戏：在 `data/site.js` 的 `games` 注册，添加 `data/<slug>.js`，图片素材放到 `assets/img/<slug>/`。
-- 新增攻略类型：在 `assets/app.js` 的 `DOC_RENDERERS` 注册渲染器，或在 `WIDGETS` 注册章节组件。
-
 ## 本地预览
 
 ```powershell
@@ -50,11 +38,6 @@ python -m http.server
 # 访问 http://127.0.0.1:8000/
 ```
 
-## 发布
+## 开发规则
 
-- 站点通过 GitHub Pages 从 `main` 根目录发布，`_config.yml` 排除内部文档。
-- 游戏下载通过 GitHub Release 发布，由游戏数据的 `download` 字段指向资产地址；Release 资产名使用 ASCII。
-
-## 规则
-
-站点结构、素材命名与提交前校验规则见 [AGENTS.md](AGENTS.md)。
+新增游戏、攻略类型、素材命名与发布校验规则见 [AGENTS.md](AGENTS.md)。
