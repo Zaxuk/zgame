@@ -4,5 +4,3 @@ exclude:
   - AGENTS.md
   - README.md
   - .trae
-  # 古剑工具源码目录不随 GitHub Pages 发布
-  - gujian-save-viewer
