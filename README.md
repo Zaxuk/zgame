@@ -9,6 +9,15 @@ ZGame 攻略站源码：按游戏分类、支持全文检索的通用游戏攻�
 - **光明之魂**（GBA）— 汉化版改版说明、全区域地图攻略与宝箱掉落表
 - **古剑奇谭**（PC）— 存档收集查看器、地图攻略集与工具书的使用指南
 
+## 下载（GitHub Releases）
+
+| Release | 内容 | 文件 |
+|---|---|---|
+| [v1.0](https://github.com/Zaxuk/zgame/releases/tag/v1.0) | 光明之魂改版 ROM | [shining-soul-mod-v1.0.gba](https://github.com/Zaxuk/zgame/releases/download/v1.0/shining-soul-mod-v1.0.gba)（约 8 MB） |
+| [古剑奇谭工具集 v1.0](https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0) | 古剑存档查看器 | [gujian-save-viewer-v1.0.exe](https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe)（约 72 MB） |
+| | 古剑地图攻略集（程序版） | [gujian-map-guide-v1.0.zip](https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-map-guide-v1.0.zip)（约 135 MB） |
+| | 古剑工具书 v4.6（Win11 兼容版） | [gujian-toolbook-v4.6-win11.exe](https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-toolbook-v4.6-win11.exe)（约 53 MB） |
+
 ## 目录结构
 
 ```
