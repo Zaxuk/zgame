@@ -29,7 +29,7 @@ window.GAME_DATA["gujian"] = {
       updated: "2026-12-19",
       tags: ["工具", "存档", "地图", "宝箱", "下载"],
       summary:
-        "介绍古剑奇谭存档收集查看器、地图攻略集（程序版）与工具书 v4.6 Win11 兼容版的使用方法，并附上 GitHub Release 下载链接。",
+        "重点介绍古剑存档查看器的功能与使用方法（附实际界面截图），并简要说明地图攻略集与工具书 v4.6 Win11 兼容版的使用方式及下载链接。",
       facts: [
         { v: "3 款", l: "工具" },
         { v: "61 张", l: "宝箱地图" },
@@ -59,21 +59,50 @@ window.GAME_DATA["gujian"] = {
           en: "SAVE VIEWER",
           html: `
 <p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe" download>下载古剑存档查看器 <small>v1.0 · 约 72 MB</small></a></p>
-<p>古剑存档查看器是一款面向收集玩家的只读存档解析工具。启动后会自动定位存档并以中文界面展示当前收集进度：</p>
+<p>古剑存档查看器是一款面向收集玩家的<strong>只读存档解析工具</strong>。启动后会自动定位存档，并以中文界面展示当前收集进度；支持 Steam 与官方本地版，其他安装方式也可以手动选择单个存档文件打开。</p>
+<h3 class="sub">主要功能</h3>
+<p class="muted">以下截图均来自工具实际运行界面（演示存档）。</p>
+<figure class="doc-figure">
+  <img src="assets/gujian/shot-overview.jpg" alt="古剑存档查看器总览页截图" loading="lazy">
+  <figcaption><b>总览页</b>：顶部展示当前主线与进度条，下方六张卡片汇总支线、宝箱、灵兽宝箱、词条（广记）、书信与侠义榜进度；点击卡片可直接跳转到对应页签。</figcaption>
+</figure>
 <ul class="note">
-  <li><b>进度总览</b>：总览页汇总主线、支线、宝箱、灵兽宝箱、词条（广记）、书信与侠义榜进度，点击卡片可跳转到对应页签。</li>
-  <li><b>宝箱进度</b>：按真实宝箱实体统计普通宝箱与灵兽宝箱，支持按区域、场景、类别、状态与关键词筛选；双击宝箱或按 <b>Return</b> 可打开对应攻略地图并标出位置。</li>
-  <li><b>地图定位</b>：宝箱地图与词条地图支持局部放大、查看全图、拖动、滚轮浏览、Ctrl+滚轮缩放，以及“＋ / －”按钮缩放；地图窗口会复用同一个窗口，不会连续弹出多个。</li>
-  <li><b>搜索与筛选</b>：各页签提供统一搜索框与状态筛选，支持“重置筛选”；搜索输入带短延迟，避免频繁重绘。</li>
-  <li><b>状态记忆</b>：窗口位置、当前页签、筛选条件、搜索词与最近打开的存档会自动保存；窗口重新获得焦点时会检查存档是否更新并自动刷新。</li>
+  <li><b>统计口径清晰</b>：宝箱与灵兽宝箱卡片同时标注“按已到达场景统计”和全游戏总数，未到达场景不会计入已到达进度。</li>
+  <li><b>自动刷新</b>：窗口重新获得焦点时会检查当前存档是否更新，有变化时重新读取并保留当前选中项、展开状态与滚动位置。</li>
+</ul>
+<figure class="doc-figure">
+  <img src="assets/gujian/shot-chests.jpg" alt="古剑存档查看器宝箱进度页截图" loading="lazy">
+  <figcaption><b>宝箱进度页</b>：按“大区域 → 场景 → 宝箱”展示普通宝箱与灵兽宝箱，可切换类别、范围与状态，并按关键词搜索；顶部显示已开启 / 已到达数量与全游戏总数。</figcaption>
+</figure>
+<ul class="note">
+  <li><b>统一筛选栏</b>：类别（全部 / 普通宝箱 / 灵兽宝箱）、范围（已到达场景 / 全部场景）、状态（全部 / 未开启 / 已开启）、搜索与“重置筛选”保持统一布局。</li>
+  <li><b>看地图</b>：选中具体宝箱后双击、按 <b>Return</b> 或点击「查看宝箱位置」，即可打开攻略地图并标出位置；分组行双击则展开 / 收起。</li>
+</ul>
+<figure class="doc-figure">
+  <img src="assets/gujian/shot-chest-map.jpg" alt="宝箱地图位置窗口截图" loading="lazy">
+  <figcaption><b>宝箱地图定位</b>：在攻略集“宝箱模式”地图上保留原地图图标与文字，并用红圈标出当前宝箱位置；支持局部放大 / 查看全图、左键拖动、滚轮浏览、Ctrl+滚轮缩放与“＋ / －”按钮缩放。</figcaption>
+</figure>
+<div class="doc-figure-row">
+  <figure class="doc-figure">
+    <img src="assets/gujian/shot-notes.jpg" alt="词条（广记）页截图" loading="lazy">
+    <figcaption><b>词条（广记）页</b>：支持按大区域或广记分类分组，按未解锁 / 已解锁筛选，并展示获取时间段与多种获取方式。</figcaption>
+  </figure>
+  <figure class="doc-figure">
+    <img src="assets/gujian/shot-note-map.jpg" alt="词条地图位置窗口截图" loading="lazy">
+    <figcaption><b>词条地图位置</b>：选中词条或获取方式后打开“词条模式”地图，红圈对应红色引线的 NPC 位置；多个获取方式可一键切换。</figcaption>
+  </figure>
+</div>
+<ul class="note">
+  <li><b>更多收集页</b>：主线、支线、词条、书信与侠义榜均提供分组、状态筛选与搜索；各页共享统一的筛选栏布局。</li>
+  <li><b>只读安全</b>：查看器只读取存档，不修改任何存档文件；窗口重复启动时会自动激活已有窗口。</li>
 </ul>
 <h3 class="sub">使用方法</h3>
 <table class="tbl">
   <thead><tr><th>步骤</th><th>操作</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>运行程序。Steam 版会通过注册表与安装目录自动读取 <code>userdata</code> 下的存档；官方本地版会扫描 <code>%LOCALAPPDATA%\\Aurogon Games\\GuJian\\SaveData</code>。</td></tr>
+    <tr><td>1</td><td>运行程序。Steam 版会通过注册表与安装目录自动读取 <code>userdata</code> 下的存档；官方本地版会扫描 <code>%LOCALAPPDATA%\Aurogon Games\GuJian\SaveData</code>。</td></tr>
     <tr><td>2</td><td>如果使用 WeGame / TGP 或非常规安装位置，点击顶部「手动打开存档…」，选择单个 <code>.SAV</code> 文件即可；程序会记住最近手动打开的文件。</td></tr>
-    <tr><td>3</td><td>在顶部下拉框切换存档；点击各页签左上角筛选栏的状态按钮、下拉框或搜索框筛选当前页。</td></tr>
+    <tr><td>3</td><td>在顶部下拉框切换存档；点击各页签筛选栏的状态按钮、下拉框或搜索框筛选当前页。</td></tr>
     <tr><td>4</td><td>在「宝箱进度」页双击具体宝箱查看地图位置；在「词条(广记)」页双击词条或获取方式查看词条地图位置。</td></tr>
     <tr><td>5</td><td>需要重新读取时按 <code>F5</code> 或点击「刷新」；切换回窗口时如果存档有变化也会自动更新。</td></tr>
   </tbody>
