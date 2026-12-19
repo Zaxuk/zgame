@@ -17,7 +17,7 @@ window.GAME_DATA["gujian"] = {
     label: "下载存档解析器",
     url: "https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe",
     size: "约 72 MB",
-    sha256: "2bcf94f67ddd86a1616d3de310facb64f51ca8dcc3dcbff5c71030e6b3d37589"
+    sha256: "97eaf18f7c1a781bbb762328b35ad2a36c5e88c889c15de3dcf9efeba498b91c"
   },
   docs: [
     {
@@ -173,7 +173,7 @@ window.GAME_DATA["gujian"] = {
   </tbody>
 </table>
 <ul class="note">
-  <li><b>存档查看器 SHA256</b>：<code>2bcf94f67ddd86a1616d3de310facb64f51ca8dcc3dcbff5c71030e6b3d37589</code></li>
+  <li><b>存档查看器 SHA256</b>：<code>97eaf18f7c1a781bbb762328b35ad2a36c5e88c889c15de3dcf9efeba498b91c</code></li>
   <li><b>工具书 SHA256</b>：<code>ecaed0fb49c87c1a7a85bc0f46e7ce221824564dcd6285d1b007b74962086921</code></li>
   <li><b>地图攻略集 SHA256</b>：<code>1ffcc84d235bbd0cb7fcfc49de6d469385b99a17bb5bb4baba71f1635889fcd0</code></li>
 </ul>`
