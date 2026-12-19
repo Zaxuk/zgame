@@ -37,7 +37,3 @@ zgame/
 python -m http.server
 # 访问 http://127.0.0.1:8000/
 ```
-
-## 开发规则
-
-新增游戏、攻略类型、素材命名与发布校验规则见 [AGENTS.md](AGENTS.md)。
