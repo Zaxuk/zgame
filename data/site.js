@@ -24,9 +24,29 @@ window.SITE = {
         "GBA《Shining Soul》汉化版改版：城镇铁匠提供装备强化、词条重洗与武器元素重洗，并包含经验值修正、自动蓄力与道具店属性道具；附全区域地图与宝箱掉落。",
       tags: ["GBA", "ARPG", "改版", "攻略", "宝箱"],
       files: ["data/shining-soul.js", "data/shining-soul-map.js"]
+    },
+    {
+      slug: "gujian",
+      title: "古剑奇谭",
+      en: "GuJian",
+      platform: "PC",
+      year: "2010",
+      status: "工具集",
+      accent: "b",
+      cover: "assets/cover-gujian.jpg",
+      summary:
+        "PC《古剑奇谭》工具与资料：存档收集查看器、地图攻略集（程序版）与工具书 v4.6 Win11 兼容版的下载及使用指南。",
+      tags: ["PC", "RPG", "工具", "存档", "地图", "攻略"],
+      files: ["data/gujian.js"]
     }
   ],
   updates: [
+    {
+      date: "2026-12-19",
+      game: "gujian",
+      text: "古剑奇谭工具集 v1.0 发布：存档解析器、地图攻略集与工具书下载及使用指南",
+      url: "doc.html?game=gujian&doc=guide"
+    },
     {
       date: "2026-12-06",
       game: "shining-soul",
