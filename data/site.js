@@ -42,9 +42,15 @@ window.SITE = {
   ],
   updates: [
     {
+      date: "2026-12-20",
+      game: "gujian",
+      text: "古剑奇谭工具使用指南更新：补充作者与使用声明、快速上手与 SHA256 校验方法",
+      url: "doc.html?game=gujian&doc=guide"
+    },
+    {
       date: "2026-12-19",
       game: "gujian",
-      text: "古剑奇谭工具集 v1.0 发布：存档解析器、地图攻略集与工具书下载及使用指南",
+      text: "古剑奇谭工具集 v1.0 发布：古剑存档查看器、地图攻略集与工具书下载及使用指南",
       url: "doc.html?game=gujian&doc=guide"
     },
     {
