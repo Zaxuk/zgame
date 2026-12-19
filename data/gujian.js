@@ -127,6 +127,10 @@ window.GAME_DATA["gujian"] = {
           html: `
 <p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-map-guide-v1.0.zip" download>下载地图攻略集（程序版） <small>zip · 约 135 MB</small></a></p>
 <p>地图攻略集（程序版）是《古剑奇谭》的离线地图攻略程序，包含游戏各区域地图以及攻略标注内容。压缩包内保留了完整的程序目录结构，需要整体解压后使用：</p>
+<figure class="doc-figure">
+  <img src="assets/img/gujian/shot-map-guide.jpg" alt="古剑奇谭地图攻略集（程序版）主界面截图" loading="lazy">
+  <figcaption><b>地图攻略集主界面</b>：顶部可切换普通模式 / 词条模式 / 图例说明，底部可按需显示宝箱、支线、人物、怪物等标注图层。</figcaption>
+</figure>
 <table class="tbl">
   <thead><tr><th>步骤</th><th>操作</th></tr></thead>
   <tbody>
@@ -148,6 +152,10 @@ window.GAME_DATA["gujian"] = {
           html: `
 <p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-toolbook-v4.6-win11.exe" download>下载工具书 v4.6 Win11 兼容版 <small>exe · 约 53 MB</small></a></p>
 <p>古剑奇谭工具书 v4.6 的 Windows 11 兼容版本，适合在较新的 Windows 系统上运行，用于集中查阅游戏资料与攻略内容。</p>
+<figure class="doc-figure">
+  <img src="assets/img/gujian/shot-toolbook.jpg" alt="古剑奇谭工具书 v4.6 首页截图" loading="lazy">
+  <figcaption><b>工具书首页</b>：可按攻略、秘籍、DLC、对话、工具五个分类检索并跳转到对应条目。</figcaption>
+</figure>
 <table class="tbl">
   <thead><tr><th>步骤</th><th>操作</th></tr></thead>
   <tbody>
