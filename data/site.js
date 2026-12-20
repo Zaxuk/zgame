@@ -42,6 +42,12 @@ window.SITE = {
   ],
   updates: [
     {
+      date: "2026-12-21",
+      game: "gujian",
+      text: "古剑存档查看器 v1.1 发布：新增多地图 HUD（61 张攻略地图）、词条/宝箱/支线原版图层与焦点定位，查看器可直接打开地图 HUD",
+      url: "doc.html?game=gujian&doc=guide"
+    },
+    {
       date: "2026-12-20",
       game: "gujian",
       text: "古剑奇谭工具使用指南更新：补充作者与资源声明、界面截图、快速上手与 SHA256 校验方法",

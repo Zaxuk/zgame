@@ -15,9 +15,9 @@ window.GAME_DATA["gujian"] = {
     "本条目汇总《古剑奇谭》存档收集、地图查询与资料查阅相关的三款工具，提供统一说明与下载入口。",
   download: {
     label: "下载古剑存档查看器",
-    url: "https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe",
-    size: "约 72 MB",
-    sha256: "97eaf18f7c1a781bbb762328b35ad2a36c5e88c889c15de3dcf9efeba498b91c"
+    url: "https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.1/gujian-save-viewer-v1.1.exe",
+    size: "约 94 MB",
+    sha256: "fd049ccf9b1789189d8c4f735e656aaa2776aaeaa74be5bd3b2d3633a1b28c76"
   },
   docs: [
     {
@@ -26,7 +26,7 @@ window.GAME_DATA["gujian"] = {
       title: "古剑奇谭工具使用指南",
       cover: "assets/img/covers/cover-gujian.jpg",
       subtitle: "古剑存档查看器 · 地图攻略集 · 工具书",
-      updated: "2026-12-20",
+      updated: "2026-12-21",
       tags: ["工具", "存档", "地图", "宝箱", "下载"],
       summary:
         "重点介绍古剑存档查看器的功能与使用方法（附实际界面截图），并简要说明地图攻略集与工具书 v4.6 Win11 兼容版的使用方式及下载链接。",
@@ -34,7 +34,7 @@ window.GAME_DATA["gujian"] = {
         { v: "3 款", l: "工具" },
         { v: "61 张", l: "标注地图" },
         { v: "535", l: "宝箱落点" },
-        { v: "v1.0", l: "工具集" }
+        { v: "v1.1", l: "工具集" }
       ],
       sections: [
         {
@@ -46,21 +46,21 @@ window.GAME_DATA["gujian"] = {
 <table class="tbl">
   <thead><tr><th>工具</th><th>主要用途</th><th>适用场景</th></tr></thead>
   <tbody>
-    <tr><td><a href="#save-viewer">古剑存档查看器</a></td><td>只读解析存档，展示主线、支线、词条、书信、侠义榜与宝箱进度，并可打开宝箱所在地图</td><td>想确认自己还差哪些收集要素</td></tr>
+    <tr><td><a href="#save-viewer">古剑存档查看器</a></td><td>只读解析存档，展示主线、支线、词条、书信、侠义榜与宝箱进度，并可打开地图 HUD 查看宝箱/词条位置</td><td>想确认自己还差哪些收集要素</td></tr>
     <tr><td><a href="#map-guide">地图攻略集（程序版）</a></td><td>离线查看游戏地图与攻略标注</td><td>需要按区域查阅地图、路线与标注</td></tr>
     <tr><td><a href="#toolbook">工具书 v4.6 Win11 兼容版</a></td><td>查阅游戏资料与攻略内容</td><td>Win11 下的资料查询与速查</td></tr>
   </tbody>
 </table>
 <p><b>快速上手：</b>先用<strong>古剑存档查看器</strong>确认还差哪些收集要素；需要对照宝箱或词条的具体位置时，用<strong>地图攻略集</strong>按区域查看；查阅游戏资料与攻略文字时打开<strong>工具书</strong>。</p>
 <p class="muted">三款工具均为 Windows 离线工具，不依赖游戏运行，也无需安装 Python；完整下载与校验信息见文末「<a href="#downloads">下载与版本信息</a>」。</p>
-<p class="muted">古剑存档查看器作者：Zaxuk · 原始发布页为 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">GitHub Release</a>（界面与文件属性中已注明作者）；本页内容仅供个人学习与游戏资料整理使用，请勿用于商业用途或未经许可的二次分发。地图攻略集与工具书的来源及免责声明见文末「<a href="#disclaimer">资源来源与免责声明</a>」。</p>`
+<p class="muted">古剑存档查看器作者：Zaxuk · 原始发布页为 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.1" target="_blank" rel="noopener">GitHub Release</a>（界面与文件属性中已注明作者）；本页内容仅供个人学习与游戏资料整理使用，请勿用于商业用途或未经许可的二次分发。地图攻略集与工具书的来源及免责声明见文末「<a href="#disclaimer">资源来源与免责声明</a>」。</p>`
         },
         {
           id: "save-viewer",
           title: "古剑存档查看器",
           en: "SAVE VIEWER",
           html: `
-<p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe" download>下载古剑存档查看器 <small>v1.0 · 约 72 MB</small></a></p>
+<p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.1/gujian-save-viewer-v1.1.exe" download>下载古剑存档查看器 <small>v1.1 · 约 94 MB</small></a></p>
 <p>古剑存档查看器是一款面向收集玩家的<strong>只读存档查看工具</strong>。启动后会自动定位存档，并以中文界面展示当前收集进度；支持 Steam 与官方本地版，其他安装方式也可以手动选择单个存档文件打开。</p>
 <h3 class="sub">主要功能</h3>
 <p class="muted">以下截图均来自工具实际运行界面（演示存档）。</p>
@@ -175,20 +175,20 @@ window.GAME_DATA["gujian"] = {
           title: "下载与版本信息",
           en: "DOWNLOADS",
           html: `
-<p>以下文件统一发布在 GitHub Release <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">古剑奇谭工具集 v1.0</a>：</p>
+<p>古剑存档查看器发布在 GitHub Release <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.1" target="_blank" rel="noopener">古剑奇谭工具集 v1.1</a>；地图攻略集与工具书仍发布在 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">v1.0</a>：</p>
 <table class="tbl">
   <thead><tr><th>文件</th><th>大小</th><th>下载</th></tr></thead>
   <tbody>
-    <tr><td><code>gujian-save-viewer-v1.0.exe</code><br><span class="muted">古剑存档查看器</span></td><td>约 72 MB</td><td><a href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-save-viewer-v1.0.exe" download>下载</a></td></tr>
+    <tr><td><code>gujian-save-viewer-v1.1.exe</code><br><span class="muted">古剑存档查看器</span></td><td>约 94 MB</td><td><a href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.1/gujian-save-viewer-v1.1.exe" download>下载</a></td></tr>
     <tr><td><code>gujian-map-guide-v1.0.zip</code><br><span class="muted">地图攻略集（程序版）</span></td><td>约 135 MB</td><td><a href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-map-guide-v1.0.zip" download>下载</a></td></tr>
     <tr><td><code>gujian-toolbook-v4.6-win11.exe</code><br><span class="muted">工具书 v4.6 Win11 兼容版</span></td><td>约 53 MB</td><td><a href="https://github.com/Zaxuk/zgame/releases/download/gujian-tools-v1.0/gujian-toolbook-v4.6-win11.exe" download>下载</a></td></tr>
   </tbody>
 </table>
 <p>下载后可在 PowerShell 中校验 SHA256（结果与下方一致即说明文件完整且未被改动；其他文件替换文件名即可）：</p>
-<pre><code>Get-FileHash .\gujian-save-viewer-v1.0.exe -Algorithm SHA256</code></pre>
+<pre><code>Get-FileHash .\gujian-save-viewer-v1.1.exe -Algorithm SHA256</code></pre>
 <p class="muted">请从上方原始 Release 页面下载；如需分享，请附上原始发布页链接，勿直接转发二次打包文件。</p>
 <ul class="note">
-  <li><b>存档查看器 SHA256</b>：<code>97eaf18f7c1a781bbb762328b35ad2a36c5e88c889c15de3dcf9efeba498b91c</code></li>
+  <li><b>存档查看器 SHA256</b>：<code>fd049ccf9b1789189d8c4f735e656aaa2776aaeaa74be5bd3b2d3633a1b28c76</code></li>
   <li><b>工具书 SHA256</b>：<code>ecaed0fb49c87c1a7a85bc0f46e7ce221824564dcd6285d1b007b74962086921</code></li>
   <li><b>地图攻略集 SHA256</b>：<code>1ffcc84d235bbd0cb7fcfc49de6d469385b99a17bb5bb4baba71f1635889fcd0</code></li>
 </ul>`
@@ -201,7 +201,7 @@ window.GAME_DATA["gujian"] = {
 <p>本文涉及的《古剑奇谭》<strong>地图攻略集（程序版）</strong>与<strong>工具书 v4.6 Win11 兼容版</strong>均来源于网络网友的分享，原作者与最初发布者信息已无法查证。</p>
 <ul class="note">
   <li>相关资源的著作权及其他权利归原作者或相应权利人所有；本页仅作资料整理与个人学习、交流展示之用。</li>
-  <li>如原作者或权利人介意本页收录、转载相关内容，请通过 <a href="https://github.com/Zaxuk/zgame/issues" target="_blank" rel="noopener">GitHub Issues</a> 或 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" target="_blank" rel="noopener">发布页</a> 联系删除，核实后会尽快移除。</li>
+  <li>如原作者或权利人介意本页收录、转载相关内容，请通过 <a href="https://github.com/Zaxuk/zgame/issues" target="_blank" rel="noopener">GitHub Issues</a> 或 <a href="https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.1" target="_blank" rel="noopener">发布页</a> 联系删除，核实后会尽快移除。</li>
   <li>请勿将上述资源用于商业用途或未经许可的二次分发。</li>
 </ul>
 <p class="muted">古剑存档查看器由 Zaxuk 维护，与上述网络来源资源的原作者无关。</p>`
@@ -229,6 +229,7 @@ window.GAME_DATA["gujian"] = {
         }
       ],
       sources: [
+        { label: "GitHub Release · 古剑奇谭工具集 v1.1", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.1" },
         { label: "GitHub Release · 古剑奇谭工具集 v1.0", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" }
       ]
     }
