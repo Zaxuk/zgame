@@ -35,12 +35,18 @@ window.SITE = {
       accent: "b",
       cover: "assets/img/covers/cover-gujian.jpg",
       summary:
-        "PC《古剑奇谭》工具与资料：存档收集查看器、地图攻略集（程序版）与工具书 v4.6 Win11 兼容版的下载及使用指南。",
-      tags: ["PC", "RPG", "工具", "存档", "地图", "攻略"],
+        "PC《古剑奇谭》工具、Mod 与资料：QoL 体验优化 Mod、存档收集查看器、地图攻略集（程序版）与工具书 v4.6 Win11 兼容版的下载及使用指南。",
+      tags: ["PC", "RPG", "工具", "Mod", "存档", "地图", "攻略"],
       files: ["data/gujian.js"]
     }
   ],
   updates: [
+    {
+      date: "2026-12-22",
+      game: "gujian",
+      text: "古剑奇谭 QoL Mod v1.0 发布：自动推进剧情对话、仅玩家移动速度倍率、商店/交换装备“持有”统计与高位指针兼容修复",
+      url: "doc.html?game=gujian&doc=qol"
+    },
     {
       date: "2026-12-21",
       game: "gujian",
