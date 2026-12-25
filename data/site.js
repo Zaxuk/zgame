@@ -42,6 +42,12 @@ window.SITE = {
   ],
   updates: [
     {
+      date: "2026-12-25",
+      game: "gujian",
+      text: "古剑奇谭 QoL Mod v1.1 发布：新增 F11 设置面板、镜头距离/旋转速度与组合技自动成功，完善剧情无语音台词自动推进与 NPC 对话闪退保护",
+      url: "doc.html?game=gujian&doc=qol"
+    },
+    {
       date: "2026-12-22",
       game: "gujian",
       text: "古剑奇谭 QoL Mod v1.0 发布：自动推进剧情对话、仅玩家移动速度倍率、商店/交换装备“持有”统计与高位指针兼容修复",

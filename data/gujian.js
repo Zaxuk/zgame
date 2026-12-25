@@ -25,16 +25,16 @@ window.GAME_DATA["gujian"] = {
       type: "Mod",
       title: "古剑奇谭 QoL Mod 使用指南",
       cover: "assets/img/covers/cover-gujian.jpg",
-      subtitle: "自动剧情 · 移动加速 · 持有统计 · 兼容修复",
-      updated: "2026-12-22",
-      tags: ["Mod", "QoL", "自动剧情", "移动速度", "商店", "下载"],
+      subtitle: "设置面板 · 自动剧情 · 镜头 · 组合技 · 兼容修复",
+      updated: "2026-12-25",
+      tags: ["Mod", "QoL", "设置面板", "自动剧情", "移动速度", "镜头", "组合技", "下载"],
       summary:
-        "面向 Steam 版《古剑奇谭》的体验优化 Mod：自动推进剧情对话、仅玩家角色的移动速度倍率、商店与交换装备页面“持有”数量计入已装备装备，并附带高位指针兼容修复。",
+        "面向 Steam 版《古剑奇谭》的体验优化 Mod：F11 设置面板集中管理自动剧情、玩家移动速度、镜头距离/旋转速度与组合技自动成功，并包含商店持有统计、脱离卡死与高位指针兼容保护。",
       facts: [
-        { v: "4 项", l: "优化与修复" },
-        { v: "v1.0", l: "Mod 版本" },
-        { v: "约 86 KB", l: "下载大小" },
-        { v: "F10", l: "自动剧情开关" }
+        { v: "6 项", l: "优化与修复" },
+        { v: "v1.1", l: "Mod 版本" },
+        { v: "约 121 KB", l: "下载大小" },
+        { v: "F11", l: "设置面板" }
       ],
       sections: [
         {
@@ -46,25 +46,29 @@ window.GAME_DATA["gujian"] = {
 <table class="tbl">
   <thead><tr><th>功能</th><th>说明</th></tr></thead>
   <tbody>
-    <tr><td><a href="#autotalk">自动推进剧情对话</a></td><td>语音播放完毕、对话文本显示完并出现继续标记后，自动点击推进下一段</td></tr>
-    <tr><td><a href="#movespeed">人物移动速度</a></td><td>默认 150%，仅作用于当前玩家操控的角色，NPC 与怪物保持原速</td></tr>
-    <tr><td><a href="#owned">“持有”数量计入已装备</a></td><td>商店购买与交换装备页面的“持有”列会把已穿在角色身上的同 ID 装备也算进去</td></tr>
-    <tr><td><a href="#compat">兼容修复</a></td><td>修复家园商人对话闪退，以及装备预览对已装备装备仍显示属性加成等问题</td></tr>
+    <tr><td><a href="#panel">设置面板（F11）</a></td><td>集中开关自动剧情、组合技自动成功，调整移动速度、镜头距离/旋转速度，执行脱离卡死与恢复默认</td></tr>
+    <tr><td><a href="#autotalk">自动推进剧情对话</a></td><td>语音播完后自动点击继续；主线剧情/过场中的无语音台词（“……”）也会自动推进</td></tr>
+    <tr><td><a href="#movespeed">人物移动速度</a></td><td>默认 150%，仅作用于当前玩家角色，NPC 与怪物保持原速</td></tr>
+    <tr><td><a href="#camera">镜头距离与旋转速度</a></td><td>突破原版约 4.5 米上限，默认最远 9 米；右键拖动旋转速度默认 200%</td></tr>
+    <tr><td><a href="#combo">组合技自动成功</a></td><td>战斗中的组合技 QTE 自动判定成功并收起 QTE 界面，可在面板开关</td></tr>
+    <tr><td><a href="#owned">“持有”数量计入已装备</a></td><td>商店购买与交换装备页面的“持有”列把已穿装备也算进去</td></tr>
+    <tr><td><a href="#stuck">脱离卡死</a></td><td>在设置面板点击“立即脱离卡死”，自动移动到附近安全可站立地面</td></tr>
+    <tr><td><a href="#compat">兼容修复</a></td><td>修复高位实体指针转换崩溃/装备预览属性错误，并拦截失效实体指针导致的 NPC 对话闪退</td></tr>
   </tbody>
 </table>
-<p class="muted">功能均可通过同目录的 <code>GJQoL.ini</code> 开关或调整；修改配置后需要重启游戏生效。</p>`
+<p class="muted">设置面板内修改立即生效并自动保存到同目录 <code>GJQoL.ini</code>；手动编辑 ini 后需重启游戏生效。</p>`
         },
         {
           id: "install",
           title: "下载与安装",
           en: "DOWNLOAD &amp; INSTALL",
           html: `
-<p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-qol-mod-v1.0/gujian-qol-mod-v1.0.zip" download>下载古剑奇谭 QoL Mod <small>v1.0 · zip · 约 86 KB</small></a></p>
+<p><a class="dl-btn" href="https://github.com/Zaxuk/zgame/releases/download/gujian-qol-mod-v1.1/gujian-qol-mod-v1.1.zip" download>下载古剑奇谭 QoL Mod <small>v1.1 · zip · 约 121 KB</small></a></p>
 <table class="tbl">
   <thead><tr><th>步骤</th><th>操作</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>完全关闭游戏。</td></tr>
-    <tr><td>2</td><td>解压 <code>gujian-qol-mod-v1.0.zip</code>，得到 <code>DInput8.dll</code>、<code>GJQoL.ini</code> 与 <code>README.txt</code>。</td></tr>
+    <tr><td>2</td><td>解压 <code>gujian-qol-mod-v1.1.zip</code>，得到 <code>DInput8.dll</code>、<code>GJQoL.ini</code> 与 <code>README.txt</code>。</td></tr>
     <tr><td>3</td><td>将 <code>DInput8.dll</code> 和 <code>GJQoL.ini</code> 复制到游戏安装目录的 <code>bin</code> 文件夹（Steam 默认路径：<code>C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gujian\\bin</code>）。</td></tr>
     <tr><td>4</td><td>启动游戏即可生效，无需修改游戏原始文件。</td></tr>
   </tbody>
@@ -74,7 +78,7 @@ window.GAME_DATA["gujian"] = {
   <li><b>版本提示</b>：Steam 版《古剑奇谭》当前版本为 1.1.8.5；如游戏更新，部分功能可能需要适配。</li>
   <li><b>安全提示</b>：如 SmartScreen 提示未知发布者，请确认文件来自本页 Release 链接后再运行。</li>
 </ul>
-<p class="muted">文件校验（PowerShell）：<code>Get-FileHash .\\gujian-qol-mod-v1.0.zip -Algorithm SHA256</code> 应为 <code>C89BE9CFCA89A4AA3A30DF488B304FE0CE5F7EE635726E9EB4446D0D8EB8B715</code>。</p>`
+<p class="muted">文件校验（PowerShell）：<code>Get-FileHash .\\gujian-qol-mod-v1.1.zip -Algorithm SHA256</code> 应为 <code>B372BE199004774EDE149F6A65632B78F6421EF495EBE55B5103AA8986B59C00</code>；包内 <code>DInput8.dll</code> SHA256 为 <code>3EACAEF89398FAB3E27AE167AC8F3906215F80E012A888B4201E379267CAA310</code>。</p>`
         },
         {
           id: "autotalk",
@@ -83,9 +87,10 @@ window.GAME_DATA["gujian"] = {
           html: `
 <p>进入带语音的剧情对话后自动生效：等一段语音完整播完、文本显示完并出现右下角“继续”标记后，自动发送左键点击进入下一段。</p>
 <ul class="note">
-  <li><b>游戏内开关</b>：默认按 <b>F10</b> 开启 / 关闭；切换时屏幕顶部会显示约 1.8 秒的提示条，点击可穿透，不影响游戏。</li>
+  <li><b>游戏内开关</b>：默认按 <b>F10</b> 开启 / 关闭；切换时屏幕顶部会显示约 1.8 秒的提示条，点击可穿透，不影响游戏。也可在设置面板中操作。</li>
   <li><b>不乱点选项</b>：遇到对话选项时没有“继续”标记，Mod 不会点击，由玩家自行选择。</li>
-  <li><b>无语音台词</b>：同一段对话中紧跟的无语音台词，在前一次点击后的 12 秒有效期内出现继续标记也会自动点击。</li>
+  <li><b>剧情无语音台词</b>：主线剧情隐藏 HUD，或播放过场 Sequence 期间，语音结束后紧跟的“……”等无语音台词也会自动推进；普通 NPC 聊天默认不会误点。</li>
+  <li><b>高级选项</b>：如确实需要普通聊天也跟随无语音台词，可在 <code>GJQoL.ini</code> 的 <code>[AutoTalk]</code> 设置 <code>FollowUnvoiced=1</code>（可能误点，默认 0）。</li>
 </ul>`
         },
         {
@@ -93,11 +98,45 @@ window.GAME_DATA["gujian"] = {
           title: "人物移动速度",
           en: "MOVE SPEED",
           html: `
-<p>默认启用，移动速度为 <strong>150%</strong>（1.5 倍速）。默认只加速当前玩家操控的角色，NPC 和怪物保持原速。</p>
+<p>默认启用，移动速度为 <strong>150%</strong>（1.5 倍速）。始终只加速当前玩家操控的角色，NPC 和怪物保持原速。</p>
 <ul class="note">
-  <li>可在 <code>GJQoL.ini</code> 的 <code>[MoveSpeed]</code> 中调整 <code>Percent</code>（100 为原速，默认 150）。</li>
-  <li><code>OnlyPlayer=1</code> 只加速玩家角色；若改为 <code>0</code> 则会影响 NPC / 怪物，一般不建议修改。</li>
-  <li>不占用热键，修改配置后重启游戏生效。</li>
+  <li>可在 <strong>F11 设置面板</strong>里用 <code>−</code>/<code>+</code>（每次 5%）、鼠标滚轮或快捷档位实时调整（范围 25%–500%，100% 为原始速度）。</li>
+  <li>也可修改 <code>GJQoL.ini</code> 的 <code>[MoveSpeed] Percent</code>（100 为原速，默认 150），手动修改后需重启游戏。</li>
+  <li>不提供全局 NPC/怪物倍率选项。</li>
+</ul>`
+        },
+        {
+          id: "panel",
+          title: "设置面板（F11）",
+          en: "SETTINGS PANEL",
+          html: `
+<p>游戏内按 <strong>F11</strong> 打开/关闭设置面板（可在 <code>[UI] ToggleKey</code> 修改其他虚拟键码，设为 0 可关闭面板热键）。</p>
+<ul class="note">
+  <li>面板为置顶窗口，打开时会取得前台（游戏暂时失焦/暂停）；点“关闭”或按 <code>Esc</code>/<code>F11</code> 会回到游戏。</li>
+  <li>面板内修改<strong>立即生效并自动保存</strong>到 <code>GJQoL.ini</code>：自动剧情总开关、移动速度、镜头最远距离、镜头旋转速度、组合技 QTE 自动成功、立即脱离卡死与恢复默认。</li>
+  <li><b>F10</b> 仍保留为自动剧情快捷开关；<b>F11</b> 打开设置面板，不再作为脱离卡死热键。</li>
+</ul>`
+        },
+        {
+          id: "camera",
+          title: "镜头距离与旋转速度",
+          en: "CAMERA",
+          html: `
+<p>突破原版镜头缩放上限：镜头最远距离默认 <strong>9 米</strong>（原版约 4.5 米），在游戏里用鼠标滚轮即可拉远；鼠标右键拖动旋转镜头的速度默认 <strong>200%</strong>（原版 100%）。</p>
+<ul class="note">
+  <li>在 <strong>F11 设置面板</strong>中调整：最远距离 4.5–100 米（每次 1 米，支持滚轮，快捷档位 4.5/6/9/12/18/24）；旋转速度 25%–500%（每次 10%，支持滚轮，快捷档位 100/150/200/300/400/500%）。</li>
+  <li>镜头碰撞仍由游戏原逻辑处理（靠墙时自动拉近）；攀爬、过场/游览等特殊镜头不受影响。</li>
+</ul>`
+        },
+        {
+          id: "combo",
+          title: "组合技自动成功",
+          en: "AUTO COMBO",
+          html: `
+<p>战斗中出现组合技（悟出技）QTE 或技能命中 QTE 时，自动判定成功并按原流程完成结算，同时收起 QTE 界面图。</p>
+<ul class="note">
+  <li>默认开启（<code>[Combat] AutoCombo=1</code>），可在 <strong>F11 设置面板</strong>中勾选/取消“组合技 QTE 自动成功”。</li>
+  <li>不会额外触发原本不会出现的 QTE；关闭开关后恢复手动按键判定与超时失败逻辑。</li>
 </ul>`
         },
         {
@@ -113,14 +152,27 @@ window.GAME_DATA["gujian"] = {
 <p>角色装备界面仍保持原版行为，只列出背包内的装备，不会把已穿装备混入可更换列表。</p>`
         },
         {
+          id: "stuck",
+          title: "脱离卡死",
+          en: "UNSTUCK",
+          html: `
+<p>卡进墙体/地形、掉到地图下方或孤立平台上时，按 <b>F11</b> 打开设置面板，点击“<b>立即脱离卡死</b>”即可；面板会自动关闭回到游戏并执行。</p>
+<ul class="note">
+  <li>扫描玩家周围安全可站立地面（默认搜索半径 1–5 米，每圈 0.5 米、16 个方向；坡度 ≤ 45°、高度差 ≤ 1.5 米），并排除墙体/障碍物阻挡的落点；支持从地底回到地表。</li>
+  <li>连续触发会避开上一次起点，2 秒内连续触发两次会尝试传送到场景最近的出生点（存在时生效）。</li>
+  <li>搜索范围/坡度/阻挡检测可在 <code>GJQoL.ini</code> 的 <code>[Stuck]</code> 中调整。</li>
+</ul>`
+        },
+        {
           id: "compat",
           title: "兼容修复",
           en: "COMPATIBILITY FIXES",
           html: `
-<p>游戏的 32 位程序支持大内存地址，长时间游玩或进入家园等场景后，实体可能被分配到 2GB 以上的地址。原版在部分界面会因符号转换问题出现异常，Mod 默认开启以下修复：</p>
+<p>游戏的 32 位程序支持大内存地址，长时间游玩或进入家园等场景后，实体可能被分配到 2GB 以上的地址。原版在部分界面会因符号转换或界面持有失效实体指针而崩溃，Mod 默认开启以下保护：</p>
 <ul class="note">
-  <li><b>家园商人对话闪退</b>：修复与商人交谈时偶发崩溃的问题。</li>
-  <li><b>装备预览属性错误</b>：修复角色已装备某件佩饰 / 装备时，商店预览仍重复显示其属性加成（例如已装备赤铜佛珠却显示“攻 +20”）的问题。</li>
+  <li><b>高位实体指针转换</b>：修复商店/装备预览对已装备装备仍显示属性加成（例如已装备赤铜佛珠却显示“攻 +20”）等问题，同时避免高位指针转换溢出崩溃。</li>
+  <li><b>失效实体指针保护（<code>gp</code>/<code>gs</code>/<code>sm</code>）</b>：UI 传入已被复用/失效的实体指针（家园商人界面、NPC 对话菜单等场景）时跳过原回调并记录日志，避免崩溃。</li>
+  <li><b>商店“持有”数量计入已装备</b>：始终启用，无需配置开关；只影响商店购买与交换列表的“持有”列，角色装备界面仍只列出背包内装备。</li>
 </ul>`
         },
         {
@@ -128,18 +180,23 @@ window.GAME_DATA["gujian"] = {
           title: "配置说明",
           en: "CONFIG",
           html: `
-<p><code>GJQoL.ini</code> 与 <code>DInput8.dll</code> 放在同一目录（游戏 <code>bin</code>），修改后重启游戏生效。</p>
+<p><code>GJQoL.ini</code> 与 <code>DInput8.dll</code> 放在同一目录（游戏 <code>bin</code>）。设置面板内的修改会立即生效并自动写回；直接手动编辑 ini 后需重启游戏生效。</p>
 <table class="tbl">
   <thead><tr><th>分组</th><th>配置项</th><th>默认</th><th>说明</th></tr></thead>
   <tbody>
-    <tr><td><code>[AutoTalk]</code></td><td><code>Enabled</code></td><td>1</td><td>是否启用自动推进；也可在游戏内按 F10 切换</td></tr>
+    <tr><td><code>[AutoTalk]</code></td><td><code>Enabled</code></td><td>1</td><td>是否启用自动推进；也可游戏内 F10 或面板切换</td></tr>
     <tr><td><code>[AutoTalk]</code></td><td><code>DelayMs</code></td><td>180</td><td>语音结束后至少等待的毫秒数再点击</td></tr>
-    <tr><td><code>[AutoTalk]</code></td><td><code>ToggleKey</code> / <code>ToggleCtrl</code></td><td>121 / 0</td><td>切换热键（121=F10）；需同时按 Ctrl 时把 ToggleCtrl 设为 1</td></tr>
+    <tr><td><code>[AutoTalk]</code></td><td><code>ToggleKey</code> / <code>ToggleCtrl</code></td><td>121 / 0</td><td>自动剧情切换热键（121=F10）与是否需 Ctrl</td></tr>
     <tr><td><code>[AutoTalk]</code></td><td><code>Log</code></td><td>1</td><td>是否写日志到 <code>%TEMP%\\gj_qol.log</code></td></tr>
-    <tr><td><code>[MoveSpeed]</code></td><td><code>Enabled</code> / <code>Percent</code></td><td>1 / 150</td><td>移动加速开关与速度百分比</td></tr>
-    <tr><td><code>[MoveSpeed]</code></td><td><code>OnlyPlayer</code></td><td>1</td><td>1=仅玩家角色；0=全局倍率（影响 NPC / 怪物）</td></tr>
-    <tr><td><code>[Shop]</code></td><td><code>CountEquipped</code></td><td>1</td><td>商店 / 交换装备“持有”是否计入已装备</td></tr>
-    <tr><td><code>[Compat]</code></td><td><code>FixHighAddrPtr</code></td><td>1</td><td>高位指针兼容修复（商人闪退、预览属性问题）</td></tr>
+    <tr><td><code>[AutoTalk]</code></td><td><code>FollowStoryUnvoiced</code></td><td>1</td><td>剧情/过场中自动推进无语音台词（面板不显示的高级项）</td></tr>
+    <tr><td><code>[AutoTalk]</code></td><td><code>FollowUnvoiced</code> / <code>UnvoicedWindowMs</code></td><td>0 / 12000</td><td>旧行为：普通对话中的无语音台词也跟随，可能误点，默认关</td></tr>
+    <tr><td><code>[MoveSpeed]</code></td><td><code>Percent</code></td><td>150</td><td>移动速度百分比（25–500，100=原始速度）；始终只作用于玩家角色</td></tr>
+    <tr><td><code>[Camera]</code></td><td><code>MaxDistance</code></td><td>9.0</td><td>镜头最远距离（米，4.5–100；原版约 4.5）</td></tr>
+    <tr><td><code>[Camera]</code></td><td><code>RotatePercent</code></td><td>200</td><td>鼠标右键拖动旋转镜头速度百分比（25–500，100=原版）</td></tr>
+    <tr><td><code>[Combat]</code></td><td><code>AutoCombo</code></td><td>1</td><td>组合技/命中 QTE 自动成功并收起 QTE 界面</td></tr>
+    <tr><td><code>[Stuck]</code></td><td><code>MinDistance</code> / <code>MaxDistance</code> / <code>Step</code></td><td>1.0 / 5.0 / 0.5</td><td>脱离卡死的搜索半径与步长（米）</td></tr>
+    <tr><td><code>[Stuck]</code></td><td><code>MaxSlope</code> / <code>MaxHeightDiff</code> / <code>BlockCheck</code></td><td>45 / 1.5 / 1</td><td>可站立地面最大坡度、最大高度差与墙体阻挡检测</td></tr>
+    <tr><td><code>[UI]</code></td><td><code>ToggleKey</code> / <code>ToggleCtrl</code></td><td>122 / 0</td><td>设置面板热键（122=F11；设为 0 关闭热键）与是否需 Ctrl</td></tr>
   </tbody>
 </table>`
         },
@@ -154,8 +211,10 @@ window.GAME_DATA["gujian"] = {
   <li>确认复制前已完全关闭游戏，并重启了游戏。</li>
   <li>查看 <code>%TEMP%\\gj_qol.log</code> 是否有加载记录（可在 ini 中保持 <code>Log=1</code>）。</li>
 </ul>
-<h3 class="sub">F10 会和游戏快捷键冲突吗？</h3>
-<p>游戏系统菜单的一级快捷键是 F1–F9，F10 未被占用，因此默认使用 F10。也可以在 ini 中改成其他按键。</p>
+<h3 class="sub">F10 / F11 会和游戏快捷键冲突吗？</h3>
+<p>游戏系统菜单的一级快捷键是 F1–F9。F10 用于自动剧情开关，F11 用于打开设置面板；均可在 <code>GJQoL.ini</code> 中改成其他虚拟键码。</p>
+<h3 class="sub">组合技还是会弹出 QTE 吗？</h3>
+<p>默认开启自动成功，组合技 QTE 出现后会立即自动完成并收起界面。若在 <strong>F11 设置面板</strong>取消“组合技 QTE 自动成功”，则恢复手动按键判定。</p>
 <h3 class="sub">Mod 会修改存档或游戏文件吗？</h3>
 <p>不会修改游戏原始文件；功能均在游戏运行时生效。仍建议在安装任何第三方 Mod 前自行备份存档目录。</p>
 <h3 class="sub">卸载方法？</h3>
@@ -163,7 +222,7 @@ window.GAME_DATA["gujian"] = {
         }
       ],
       sources: [
-        { label: "GitHub Release · 古剑奇谭 QoL Mod v1.0", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-qol-mod-v1.0" }
+        { label: "GitHub Release · 古剑奇谭 QoL Mod v1.1", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-qol-mod-v1.1" }
       ]
     },
     {
@@ -375,6 +434,7 @@ window.GAME_DATA["gujian"] = {
         }
       ],
       sources: [
+        { label: "GitHub Release · 古剑奇谭 QoL Mod v1.1", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-qol-mod-v1.1" },
         { label: "GitHub Release · 古剑奇谭 QoL Mod v1.0", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-qol-mod-v1.0" },
         { label: "GitHub Release · 古剑奇谭工具集 v1.1", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.1" },
         { label: "GitHub Release · 古剑奇谭工具集 v1.0", url: "https://github.com/Zaxuk/zgame/releases/tag/gujian-tools-v1.0" }
